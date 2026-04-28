@@ -1,0 +1,4 @@
+<resources>
+
+    <style name="Theme.ShowcaseJetpackCompose" parent="Theme.MaterialComponents.Light" />
+</resources>

@@ -1,0 +1,50 @@
+package com.br.showcasejetpackcompose.ui.examples.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.br.showcasejetpackcompose.ui.theme.ShowcaseJetpackComposeTheme
+
+@Composable
+fun ButtonsExample() {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Button(onClick = { }) {
+            Text("Filled Button")
+        }
+        ElevatedButton(onClick = { }) {
+            Text("Elevated Button")
+        }
+        FilledTonalButton(onClick = { }) {
+            Text("Tonal Button")
+        }
+        OutlinedButton(onClick = { }) {
+            Text("Outlined Button")
+        }
+        TextButton(onClick = { }) {
+            Text("Text Button")
+        }
+    }
+}
+
+@Preview(showBackground = true, name = "Buttons claro")
+@Composable
+fun ButtonsExamplePreview() {
+    ShowcaseJetpackComposeTheme(dynamicColor = false) {
+        ButtonsExample()
+    }
+}
+
+@Preview(showBackground = true, name = "Buttons escuro")
+@Composable
+fun ButtonsExampleDarkPreview() {
+    ShowcaseJetpackComposeTheme(darkTheme = true, dynamicColor = false) {
+        ButtonsExample()
+    }
+}

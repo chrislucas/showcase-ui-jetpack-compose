@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ShowcaseJetpackCompose</string>
+    <string name="showcase_resource_title">Recursos (strings.xml)</string>
+    <string name="cd_launcher_placeholder_icon">Ícone de exemplo carregado de drawable</string>
+</resources>

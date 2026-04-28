@@ -1,0 +1,73 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>LongMethod:AdaptiveExamples.kt$@OptIn(ExperimentalMaterial3AdaptiveApi::class) @Composable fun AdaptiveExample()</ID>
+    <ID>LongMethod:AdaptiveGridExample.kt$@Composable fun AdaptiveGridExample()</ID>
+    <ID>LongMethod:AlignmentLinesExample.kt$@Composable fun AlignmentLinesExample()</ID>
+    <ID>LongMethod:CarouselExample.kt$@Composable fun CarouselExample()</ID>
+    <ID>LongMethod:CarouselExample.kt$@Composable private fun RowScrollStrip()</ID>
+    <ID>LongMethod:CategoryScreens.kt$@Composable fun FoundationLayoutScreen()</ID>
+    <ID>LongMethod:CheckboxExample.kt$@Composable fun CheckboxExample()</ID>
+    <ID>LongMethod:ChipsExample.kt$@Composable fun ChipsExample()</ID>
+    <ID>LongMethod:ConstraintsExample.kt$@Composable fun ConstraintsExample()</ID>
+    <ID>LongMethod:DatePickerExample.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DatePickerExample()</ID>
+    <ID>LongMethod:DialogExample.kt$@Composable fun DialogExample()</ID>
+    <ID>LongMethod:DividerExample.kt$@Composable fun DividerExample()</ID>
+    <ID>LongMethod:ExampleGallery.kt$@Composable fun ExampleCard(example: ExampleModel)</ID>
+    <ID>LongMethod:ExampleGallery.kt$@Composable fun ExampleGallery(examples: List&lt;ExampleModel&gt;)</ID>
+    <ID>LongMethod:ExampleGallery.kt$@Composable private fun FullScreenExampleSlide(example: ExampleModel)</ID>
+    <ID>LongMethod:FlexBoxExample.kt$@OptIn(ExperimentalLayoutApi::class) @Composable fun FlexBoxExample()</ID>
+    <ID>LongMethod:GestureExamples.kt$@Composable fun GestureExample()</ID>
+    <ID>LongMethod:MainScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun MainScreen( settingsStore: SettingsStore = SettingsStore(LocalContext.current) )</ID>
+    <ID>LongMethod:MenusExample.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun MenusExample()</ID>
+    <ID>LongMethod:ModifierOrderExample.kt$@Composable fun ModifierOrderExample()</ID>
+    <ID>LongMethod:ProgressIndicatorExample.kt$@Composable fun ProgressIndicatorExample()</ID>
+    <ID>LongMethod:RadioButtonExample.kt$@Composable fun RadioButtonExample()</ID>
+    <ID>LongMethod:ResourcesExample.kt$@Composable fun ResourcesExample()</ID>
+    <ID>LongMethod:SettingsScreen.kt$@Composable fun SettingsScreen( isDarkMode: Boolean?, onDarkModeChange: (Boolean?) -&gt; Unit, selectedColorIndex: Int, onColorIndexChange: (Int) -&gt; Unit )</ID>
+    <ID>LongMethod:SliderExample.kt$@Composable fun SliderExample()</ID>
+    <ID>LongMethod:SwitchExample.kt$@Composable fun SwitchExample()</ID>
+    <ID>LongMethod:TimePickerExample.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun TimePickerExample()</ID>
+    <ID>LongMethod:TooltipExample.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun TooltipExample()</ID>
+    <ID>LongMethod:VisibilityTrackingExample.kt$@Composable fun VisibilityTrackingExample()</ID>
+    <ID>MatchingDeclarationName:ThemeConfig.kt$ThemeOption</ID>
+    <ID>MaxLineLength:CarouselExample.kt$contentDescription = "Lista horizontal de cartões tipo carrossel. Deslize com dois dedos ou use barras."</ID>
+    <ID>MaxLineLength:DatePickerExample.kt$"Data atualmente selecionada: ${state.selectedDateMillis?.let { SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date(it)) } ?: "nenhuma"}"</ID>
+    <ID>MaxLineLength:ExampleGallery.kt$"${pagerState.currentPage + 1} de ${examples.size}: ${examples.getOrNull(pagerState.currentPage)?.title.orEmpty()}"</ID>
+    <ID>MaxLineLength:FlowExamples.kt$listOf("Jetpack", "Compose", "Android", "UI", "Layout", "Material 3", "Kotlin", "Adaptive", "Navigation", "Declarative")</ID>
+    <ID>MaxLineLength:RadioButtonExample.kt$"$label. Opção ${index + 1} de ${options.size}. ${if (index == selected) "Selecionada." else "Não selecionada."}"</ID>
+    <ID>MaxLineLength:SliderExample.kt$"Intervalo entre ${(sliderRange.start * 100).toInt()} por cento e ${(sliderRange.endInclusive * 100).toInt()} por cento."</ID>
+    <ID>MaxLineLength:SwitchExample.kt$"Notificações push, ${if (notifications) "activadas. Interruptor ligado." else "desactivadas. Interruptor desligado."}"</ID>
+    <ID>MaxLineLength:TooltipExample.kt$"Texto adicional quando precisa mais contexto: leitores de ecrã recebem etiquetas completas através de foco ou gesto contextual."</ID>
+    <ID>MaximumLineLength:CarouselExample.kt$ </ID>
+    <ID>MaximumLineLength:DatePickerExample.kt$ </ID>
+    <ID>MaximumLineLength:ExampleGallery.kt$ </ID>
+    <ID>MaximumLineLength:FlowExamples.kt$ </ID>
+    <ID>MaximumLineLength:RadioButtonExample.kt$ </ID>
+    <ID>MaximumLineLength:SliderExample.kt$ </ID>
+    <ID>MaximumLineLength:SwitchExample.kt$ </ID>
+    <ID>MaximumLineLength:TooltipExample.kt$ </ID>
+    <ID>WildcardImport:AdaptiveExamples.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:AdaptiveExamples.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:ButtonsExample.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:CategoryScreens.kt$import com.br.showcasejetpackcompose.ui.examples.input.*</ID>
+    <ID>WildcardImport:CategoryScreens.kt$import com.br.showcasejetpackcompose.ui.examples.layouts.*</ID>
+    <ID>WildcardImport:ChipsExample.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:ExampleGallery.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:FlowExamples.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:FlowExamples.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:GestureExamples.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:GestureExamples.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:GridExample.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:IntrinsicExamples.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:ListExamples.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:ListExamples.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:MainScreen.kt$import androidx.compose.material.icons.rounded.*</ID>
+    <ID>WildcardImport:MainScreen.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:MainScreen.kt$import com.br.showcasejetpackcompose.ui.screens.*</ID>
+    <ID>WildcardImport:SettingsScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:SettingsScreen.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:SpacerExample.kt$import androidx.compose.foundation.layout.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

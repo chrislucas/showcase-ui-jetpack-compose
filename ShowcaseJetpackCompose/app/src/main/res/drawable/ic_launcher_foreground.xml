@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- A modern, stylized 'C' representing Compose and UI components -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,34 C42.95,34 34,42.95 34,54 C34,65.05 42.95,74 54,74 L54,64 C48.48,64 44,59.52 44,54 C44,48.48 48.48,44 54,44 L74,44 L74,34 L54,34 Z" />
+
+    <!-- An energetic accent block to represent modularity and components -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64,54 h10 v10 h-10 Z" />
+</vector>
