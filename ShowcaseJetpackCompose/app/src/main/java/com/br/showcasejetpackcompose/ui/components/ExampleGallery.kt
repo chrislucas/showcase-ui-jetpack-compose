@@ -187,7 +187,7 @@ private fun ExampleGalleryFullSlidePreview() {
     }
 }
 
-@Preview(showBackground = true, name = "Example card")
+@Preview(showBackground = true, name = "Example card", apiLevel = 34)
 @Composable
 private fun ExampleCardPreview() {
     ShowcaseJetpackComposeTheme(dynamicColor = false) {

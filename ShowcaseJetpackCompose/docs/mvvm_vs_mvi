@@ -2,4 +2,132 @@ Links interessantes
 - serie de 3 artigos
     - https://www.linkedin.com/feed/update/urn:li:activity:7454499734649487361/
     - https://www.linkedin.com/feed/update/urn:li:activity:7454514721812176896/
-    - https://www.linkedin.com/posts/pauloftneto_mvvm-vs-mvi-quando-usar-ugcPost-7453897989070442496-3mPO/?utm_source=share&utm_medium=member_android&rcm=ACoAAAucV48BgdbCBoMmXrArsYNH-OL_jFGhzfk
+    - https://www.linkedin.com/posts/pauloftneto_mvvm-vs-mvi-quando-usar-ugcPost-7453897989070442496-3mPO/
+
+ Análise:
+
+    - MVVM (View  -> ViewModel -> Model com um StateFlow como contrato de Estado)
+        - View: Composable e Fragment. Observa estados e não contém lógica
+        - ViewModel: Mantém estado de UI, processa eventos e sobrevive a rotacao de tela
+        - Model: Repository, UseCase, Api, DB. SSOF (Single Source of Truth)
+        - Onde MVVM começa a causar confusões e interpretações subjetivas ?
+            - Side Effects sem contrato
+                - Eventos de navegacao, mostrar toast, disparar analytics.
+                - Onde realizar esses eventos ? ViewModel com LiveData ou SharedFlow
+                - Estados derivados
+                    - Quando algo como, isLoading, hasError e isEmpty interagem numa view model
+                    isso torna-se condicionais complexas dentro do código.
+                - Testes menos previsíveis
+                    - Sem contrato de eventos
+                        - O que chamar nos testes ?
+                        - O estado pode mudar por multiplos caminhos
+        - MVI: A proposta para solucionar os problemas em MVVM
+            - Problema central: Side Effects e estado derivado complexos passam a gerar um código
+            mais complexo e dificil de manter em MVVM
+
+            - MVI: View -> ViewModel -> Model
+                - Fluxo unidirecional
+                - Estado Imutável: UiState, UiEvent e UiEffect
+                - O que muda em relação ao MVVM ?
+                    - Intent substitui State
+                    - UiState é um snapshot
+                    - UiEvent é o contrato
+                    - UiEffect sao os side effects
+                - Estrutura
+                    - View: Dispara Intent e renderiza State
+                    - ViewModel: Recebe intent, Produz State
+                    - Model: Repositório, SSOT
+                    - UiState
+                        - data class
+                        - Estrutura necessária para renderizar elementos na tela. Snapshot completo
+                        e imutável
+                    - UiEvent
+                        - sealed class
+                        - Eventos do usuário ou do próprio sistema, um contrato explícito. Somente
+                        isso passa para ViewModel
+                    - UiEffect
+                        - sealed class
+                        - Side Effects de uma só vez. Navegacao, Toast, Analytics
+                        - Nao passa pelo State
+
+
+
+                - MVVM vs MVI
+                    - No MVVM a View pode chamar funções na ViewModel
+                    - No MVI só existe o caminho pela Intent
+
+
+Exemplo da estrutura em MVI
+
+// Estado: snapshot completo da tela
+data class UiState(String, Int, Any ...)
+
+// Eventos: o que o usuario pode fazer
+sealed class/interface UiEvent {
+    data class Query(val q: String): UiEvent
+    data class ItemClicked(val id: String): UiEvent
+}
+
+// Efeitos: one-shot, snackBar, toast, envio de analytics
+sealed class/interface UiEffect {
+    data class NavigateToDetail : UiEffect
+    data class ShowMessage(String) : UiEffect
+}
+
+
+class ExampleViewModel: ViewModel {
+    val uiState: StateFlow<UiState>
+    val uiEffect: Channel<UiEffect>/SharedStateFlow<UiEffect>
+
+    fun dispatchEvent(event: UiEvent) {
+        when(event) {
+        }
+    }
+}
+
+- O que MVI resolve que supostamente MVVM não ?
+    - MVVM
+        - Side Effects: Não há uma solução unificada
+        - Múltiplas funções públicas na ViewModel
+        - Estado pode mudar por múltiplas vias
+        - Teste: Depende de cada implementação. É possível chamar um método da view model é testar
+        o valor final de um StateFlow, Channel ou SharedStateFlow
+
+    - MVI
+        - UiEffect: Canal dedicado com contrato explícito.
+        - dispatchEvent(UiEvent): Único ponto de entrada
+        - State muda somente via reduce
+        - Teste: dispatchEvent(UiEvent) -> assert state
+
+4 criterios para decidir qual arquitetura de solucao utilizar
+- Complexidade de estado
+- Side Effects
+- Testabilidae e tamano do time
+
+A ideia é: Comece do simples e se precisar vá para o complexo quando esses
+sinais aparecerem, ou seja do MVVM para MVI.
+
+Casos de uso
+    - MVVM
+        - Tela de autenticao
+        - Formulario de cadastro
+        - Tela de detalhe
+        - Listagem Pagina Simples
+    - MVI
+        - Estado de campos que interagem: loading + error + empty + selected num mesmo
+        snapshot. Cada combinação precisa ser previsível
+
+Side Effect
+    - MVVM : Cada dev implementa de um jeito: LiveData, SharedFlow, Channel
+    - MVI: UiEffect com Channel, Navegacao, SnackBar e Analytics tem um unico canal.
+        - A view coleta uma vez e nao reprocessa ao recompor
+
+
+Resumo e consideraçoes
+    - MVVM : Use para telas simples onde os estados são independentes
+    - MVO: Use quando estado crescem e side effects passam a ser dependentes com combinações
+    múltiplas  (isChecked || isError || ...)
+
+https://share.google/aimode/WQoNESlkx665818zI
+
+Exemplo de projeto: UiStatePatternViewModel

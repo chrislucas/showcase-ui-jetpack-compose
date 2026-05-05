@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -209,7 +210,7 @@ private fun LayoutAppScreenPreview() {
 }
 
 @Composable
-fun androidx.compose.material3.ColorScheme.onContainer(containerColor: Color): Color {
+fun ColorScheme.onContainer(containerColor: Color): Color {
     return when (containerColor) {
         primaryContainer -> onPrimaryContainer
         secondaryContainer -> onSecondaryContainer
