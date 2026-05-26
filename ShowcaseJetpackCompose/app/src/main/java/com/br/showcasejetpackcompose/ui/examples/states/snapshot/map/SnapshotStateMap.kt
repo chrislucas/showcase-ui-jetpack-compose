@@ -22,6 +22,8 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.Divider
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -37,6 +39,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
 import com.br.showcasejetpackcompose.ui.theme.ShowcaseJetpackComposeTheme
 import kotlin.math.max
 import kotlin.uuid.ExperimentalUuidApi
@@ -104,6 +107,16 @@ fun CartComponent(products: List<Product>) {
             .navigationBarsPadding()
             .padding(4.dp)
     ) {
+        Text("Items Disponíveis", Modifier.fillMaxWidth())
+        HorizontalDivider(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 2.dp, bottom = 2.dp),
+            thickness = 1.dp,
+            color = Color.DarkGray
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
             contentPadding = PaddingValues(2.dp),
@@ -159,15 +172,22 @@ fun CartComponent(products: List<Product>) {
             }
         }
 
+
         Spacer(modifier = Modifier.height(16.dp))
         Text("Carrinho de compras", Modifier.fillMaxWidth())
-
+        HorizontalDivider(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 2.dp, bottom = 2.dp),
+            thickness = 1.dp,
+            color = Color.DarkGray
+        )
         /*
             Verificar se essa implementacao de ordenacao causa
             muitas recomposicoes
          */
         val productsOrder by remember {
-            derivedStateOf { cart.entries.toList().sortedByDescending { it.value } }
+            derivedStateOf { cart.entries.toList().sortedBy { it.key.name } }
         }
 
         LazyColumn(modifier = Modifier.fillMaxWidth()) {
@@ -197,7 +217,7 @@ fun CartComponent(products: List<Product>) {
 
                             IconButton(
                                 onClick = {
-                                    cart[product] = quantity + 1
+                                    cart[product] = (cart[product] ?: 0) + 1
                                 },
                                 modifier = Modifier.testTag("add"),
                             ) {
@@ -210,7 +230,7 @@ fun CartComponent(products: List<Product>) {
 
                             IconButton(
                                 onClick = {
-                                    val currentQuantity = max(quantity - 1, 0)
+                                    val currentQuantity = max((cart[product] ?: 0) - 1, 0)
                                     if (currentQuantity == 0) {
                                         cart.remove(product)
                                     } else {
