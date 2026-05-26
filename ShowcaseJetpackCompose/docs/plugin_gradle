@@ -1,0 +1,14 @@
+Introduction to Plugins
+https://docs.gradle.org/current/userguide/plugins.html
+
+Structuring and Organizing Gradle Projects
+https://docs.gradle.org/current/userguide/organizing_gradle_projects.html#sec:build_sources
+
+Implementing Custom Tasks
+https://docs.gradle.org/current/userguide/implementing_custom_tasks.html
+
+Write Gradle plugins
+https://developer.android.com/build/extend-agp
+
+Writing Plugins
+https://docs.gradle.org/current/userguide/writing_plugins.html

@@ -1,6 +1,5 @@
 package com.br.showcasejetpackcompose.ui.examples.components.images
 
-
 /*
     https://developer.android.com/develop/ui/compose/graphics/images
 

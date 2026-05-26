@@ -10,6 +10,7 @@ plugins {
 
     id("io.gitlab.arturbosch.detekt")
     id("org.jlleitschuh.gradle.ktlint")
+    id("com.br.customplugin")
 }
 
 android {
@@ -188,4 +189,8 @@ val detektProjectBaseline by tasks.registering(DetektCreateBaselineTask::class) 
     include("**/*.kts")
     exclude("**/resources/**")
     exclude("**/build/**")
+}
+
+tasks.build {
+
 }
