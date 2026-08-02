@@ -1,5 +1,6 @@
 package com.br.showcasejetpackcompose.ui.examples.components
 
+import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -23,13 +24,31 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.br.showcasejetpackcompose.ui.theme.ShowcaseJetpackComposeTheme
 import java.time.LocalTime
+import java.util.Calendar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TimePickerExample() {
     var showDialog by remember { mutableStateOf(false) }
-    val now = LocalTime.now()
-    val state = rememberTimePickerState(initialHour = now.hour, initialMinute = now.minute, is24Hour = true)
+
+    val initialHour: Int
+    val initialMinute: Int
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        val now = LocalTime.now()
+        initialHour = now.hour
+        initialMinute = now.minute
+    } else {
+        val calendar = Calendar.getInstance()
+        initialHour = calendar.get(Calendar.HOUR_OF_DAY)
+        initialMinute = calendar.get(Calendar.MINUTE)
+    }
+
+    val state = rememberTimePickerState(
+        initialHour = initialHour,
+        initialMinute = initialMinute,
+        is24Hour = true
+    )
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -43,14 +62,18 @@ fun TimePickerExample() {
             },
         ) {
             Text(
-                "Escolher hora (${state.hour.toString().padStart(2, '0')}:${state.minute.toString().padStart(2, '0')})"
+                "Escolher hora (${state.hour.toString().padStart(2, '0')}:${
+                    state.minute.toString().padStart(2, '0')
+                })"
             )
         }
 
         if (showDialog) {
             AlertDialog(
                 onDismissRequest = { showDialog = false },
-                modifier = Modifier.semantics { contentDescription = "Diálogo de escolha de hora Material 3" },
+                modifier = Modifier.semantics {
+                    contentDescription = "Diálogo de escolha de hora Material 3"
+                },
                 title = {
                     Text("Hora prevista")
                 },
@@ -72,7 +95,9 @@ fun TimePickerExample() {
                 dismissButton = {
                     TextButton(
                         onClick = { showDialog = false },
-                        modifier = Modifier.semantics { contentDescription = "Cancelar escolha de hora" },
+                        modifier = Modifier.semantics {
+                            contentDescription = "Cancelar escolha de hora"
+                        },
                     ) { Text("Cancelar") }
                 },
             )

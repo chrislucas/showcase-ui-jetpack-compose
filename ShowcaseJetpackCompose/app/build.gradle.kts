@@ -1,5 +1,6 @@
 import io.gitlab.arturbosch.detekt.Detekt
 import io.gitlab.arturbosch.detekt.DetektCreateBaselineTask
+import org.gradle.kotlin.dsl.support.kotlinCompilerOptions
 
 plugins {
     alias(libs.plugins.android.application)
@@ -53,6 +54,17 @@ android {
 
     experimentalProperties["android.experimental.enableScreenshotTest"] = true
 
+
+
+}
+
+/*
+    Compose compiler reports
+    https://developer.android.com/develop/ui/compose/performance/stability/diagnose#compose-compiler
+ */
+composeCompiler {
+    reportsDestination = layout.buildDirectory.dir("compose_compiler")
+    metricsDestination = layout.buildDirectory.dir("compose_compiler")
 }
 
 dependencies {

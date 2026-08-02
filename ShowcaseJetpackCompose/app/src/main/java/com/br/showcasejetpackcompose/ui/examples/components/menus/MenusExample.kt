@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -33,7 +34,7 @@ fun MenusExample() {
     var exposedExpanded by remember { mutableStateOf(false) }
     val options = remember { listOf("Abrir", "Duplicar", "Apagar") }
     val optionsAcc = remember { listOf("Opção um", "Opção dois", "Opção três") }
-    var selectedIndex by rememberSaveable { mutableStateOf(0) }
+    var selectedIndex by rememberSaveable { mutableIntStateOf(0) }
 
     Column(
         modifier = Modifier.fillMaxWidth(),

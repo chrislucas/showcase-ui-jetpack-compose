@@ -20,9 +20,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.Divider
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -35,11 +33,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import com.br.showcasejetpackcompose.ui.theme.ShowcaseJetpackComposeTheme
 import kotlin.math.max
 import kotlin.uuid.ExperimentalUuidApi
@@ -87,17 +83,14 @@ import kotlin.uuid.Uuid
 
  */
 
-
 data class Product(
     val id: String,
     val name: String,
     val price: Double
 )
 
-
 @Composable
 fun CartComponent(products: List<Product>) {
-
     val cart = remember { mutableStateMapOf<Product, Int>() }
 
     Column(
@@ -147,7 +140,6 @@ fun CartComponent(products: List<Product>) {
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-
                             IconButton(
                                 onClick = {
                                     cart[product] = (cart[product] ?: 0) + 1
@@ -161,7 +153,6 @@ fun CartComponent(products: List<Product>) {
                                 )
                             }
 
-
                             Text(
                                 text = "Quantidade: ${cart[product] ?: 0}",
                                 modifier = Modifier.padding(start = 4.dp, end = 4.dp)
@@ -171,7 +162,6 @@ fun CartComponent(products: List<Product>) {
                 }
             }
         }
-
 
         Spacer(modifier = Modifier.height(16.dp))
         Text("Carrinho de compras", Modifier.fillMaxWidth())
@@ -214,7 +204,6 @@ fun CartComponent(products: List<Product>) {
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-
                             IconButton(
                                 onClick = {
                                     cart[product] = (cart[product] ?: 0) + 1
@@ -263,15 +252,18 @@ fun CartComponent(products: List<Product>) {
 @Composable
 fun CartComponentPreview() {
     ShowcaseJetpackComposeTheme {
-        CartComponent(buildList {
-            repeat(6) { index ->
-                add(
-                    Product(
-                        Uuid.random().toHexDashString(),
-                        "Produto ${index + 1}", (index + 1) * 10.0
+        CartComponent(
+            buildList {
+                repeat(6) { index ->
+                    add(
+                        Product(
+                            Uuid.random().toHexDashString(),
+                            "Produto ${index + 1}",
+                            (index + 1) * 10.0
+                        )
                     )
-                )
+                }
             }
-        })
+        )
     }
 }

@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import com.br.showcasejetpackcompose.ui.theme.ShowcaseJetpackComposeTheme
 
 /**
+ * TODO estudar
  * Em Compose, [FlowRow]/[androidx.compose.foundation.layout.FlowColumn]
  * substituem cenários clássicos de flexbox com wrapping.
  */

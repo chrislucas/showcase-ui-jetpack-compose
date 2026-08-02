@@ -25,6 +25,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ui.examples.google.snippets.GoogleSnippetsStudiesActivity"
+            android:exported="false"
+            android:label="@string/title_activity_google_snippets_studies"
+            android:theme="@style/Theme.ShowcaseJetpackCompose"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
