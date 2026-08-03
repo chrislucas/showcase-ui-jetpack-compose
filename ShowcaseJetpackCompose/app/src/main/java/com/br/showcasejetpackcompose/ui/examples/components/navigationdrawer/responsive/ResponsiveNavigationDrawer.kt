@@ -32,7 +32,7 @@ import com.br.showcasejetpackcompose.ui.examples.components.navigationdrawer.Mod
 import com.br.showcasejetpackcompose.ui.examples.components.navigationdrawer.PermanentNavigationDrawerSlot
 import androidx.compose.ui.tooling.preview.Preview
 import com.br.justcomposelabs.tutorial.medium.multiplespreviews.DevicePreview
-import com.br.showcasejetpackcompose.ui.multiplespreviews.MultiplesDensitiesPreviews
+import com.br.justcomposelabs.tutorial.medium.multiplespreviews.UiModePreview
 import com.br.showcasejetpackcompose.ui.theme.ShowcaseJetpackComposeTheme
 import kotlinx.coroutines.launch
 
@@ -193,6 +193,7 @@ private fun ResponsiveAppExpandedPreview() {
 
 
 @DevicePreview
+@UiModePreview
 @Composable
 private fun ResponsiveAppPreview() {
     ShowcaseJetpackComposeTheme {
