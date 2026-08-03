@@ -10,6 +10,7 @@ import androidx.compose.material.icons.filled.LegendToggle
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -22,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.tooling.preview.Preview
@@ -85,40 +87,43 @@ fun PartialBottomSheetComponent() {
     )
     val scope = rememberCoroutineScope()
 
-    Scaffold(floatingActionButton = {
-        Column {
-            val toggleSkipPartiallyExpandedContent = if (skipPartiallyExpandedState) {
-                "skipPartiallyExpandedState = true"
-            } else {
-                "skipPartiallyExpandedState = false"
+    Scaffold(
+        floatingActionButton = {
+            Column {
+                val toggleSkipPartiallyExpandedContent = if (skipPartiallyExpandedState) {
+                    "skipPartiallyExpandedState = true"
+                } else {
+                    "skipPartiallyExpandedState = false"
+                }
+
+                val paddingBottom = Modifier.padding(bottom = 8.dp)
+
+                ExtendedFloatingActionButton(
+                    text = { Text(toggleSkipPartiallyExpandedContent) },
+                    icon = {
+                        Icon(
+                            imageVector = Icons.Filled.LegendToggle,
+                            contentDescription = "Toggle"
+                        )
+                    },
+                    onClick = {
+                        skipPartiallyExpandedState = !skipPartiallyExpandedState
+                    },
+                    modifier = paddingBottom.align(Alignment.End)
+                )
+
+                ExtendedFloatingActionButton(
+                    text = { Text("Show Bottom Sheet") },
+                    icon = {
+                        Icon(imageVector = Icons.Filled.Add, contentDescription = "Add")
+                    },
+                    onClick = { showBottomSheet = true },
+                    modifier = paddingBottom.align(Alignment.End)
+                )
             }
-
-            val paddingBottom = Modifier.padding(bottom = 8.dp)
-
-            ExtendedFloatingActionButton(
-                text = { Text(toggleSkipPartiallyExpandedContent) },
-                icon = {
-                    Icon(
-                        imageVector = Icons.Filled.LegendToggle,
-                        contentDescription = "Toggle"
-                    )
-                },
-                onClick = {
-                    skipPartiallyExpandedState = !skipPartiallyExpandedState
-                },
-                modifier = paddingBottom
-            )
-
-            ExtendedFloatingActionButton(
-                text = { Text("Show Bottom Sheet") },
-                icon = {
-                    Icon(imageVector = Icons.Filled.Add, contentDescription = "Add")
-                },
-                onClick = { showBottomSheet = true },
-                modifier = paddingBottom
-            )
-        }
-    }) { contentPadding ->
+        },
+        floatingActionButtonPosition = FabPosition.End
+    ) { contentPadding ->
         if (showBottomSheet) {
             ModalBottomSheet(
                 onDismissRequest = { showBottomSheet = false },

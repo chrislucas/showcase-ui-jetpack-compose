@@ -125,6 +125,8 @@ dependencies {
     "ksp"(libs.androidx.room.compiler)
     "ksp"(libs.moshi.kotlin.codegen)
 
+    implementation("androidx.graphics:graphics-shapes:1.1.0")
+
     // https://github.com/mrmans0n/compose-rules
     // https://mrmans0n.github.io/compose-rules/ktlint/
     detektPlugins("io.nlopez.compose.rules:detekt:0.5.7") // Use the latest version
