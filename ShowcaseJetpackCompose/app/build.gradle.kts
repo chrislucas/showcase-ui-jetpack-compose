@@ -126,6 +126,7 @@ dependencies {
     "ksp"(libs.moshi.kotlin.codegen)
 
     implementation("androidx.graphics:graphics-shapes:1.1.0")
+    implementation("androidx.compose.material3:material3-window-size-class")
 
     // https://github.com/mrmans0n/compose-rules
     // https://mrmans0n.github.io/compose-rules/ktlint/

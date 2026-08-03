@@ -17,4 +17,11 @@ private const val DEVICES = "DEVICES"
     device = Devices.PIXEL_C,
     showSystemUi = true,
 )
+
+@Preview(
+    name = "PIXEL_TABLET",
+    group = DEVICES,
+    device = Devices.PIXEL_TABLET,
+    showSystemUi = true,
+)
 annotation class DevicePreview

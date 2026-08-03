@@ -38,7 +38,7 @@ import com.br.showcasejetpackcompose.ui.theme.ShowcaseJetpackComposeTheme
 import kotlinx.coroutines.launch
 
 @Composable
-fun ModalDrawerSlot(
+fun ModalNavigationDrawerSlot(
     drawerState: DrawerState = rememberDrawerState(DrawerValue.Closed),
     menu: @Composable ColumnScope.() -> Unit,
     screen: @Composable () -> Unit,
@@ -57,10 +57,10 @@ fun ModalDrawerSlot(
 
 @Preview(showBackground = true)
 @Composable
-fun ModalDrawerSlotPreview() {
+fun ModalNavigationDrawerSlotPreview() {
     ShowcaseJetpackComposeTheme {
         Surface {
-            ModalDrawerSlot(
+            ModalNavigationDrawerSlot(
                 drawerState = rememberDrawerState(DrawerValue.Open),
                 menu = {
                     Text(text = "Drawer Title", modifier = Modifier.padding(16.dp))
@@ -89,9 +89,8 @@ fun ModalDrawerSlotPreview() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Preview(showBackground = true)
 @Composable
-fun ModalDrawerSlotGroupNavDrawerPreview() {
+fun ModalDrawerSlotGroupNavNavigationDrawerPreview() {
     ShowcaseJetpackComposeTheme {
-
         val drawerState = rememberDrawerState(DrawerValue.Closed)
         val coroutineScope = rememberCoroutineScope()
 
@@ -104,7 +103,7 @@ fun ModalDrawerSlotGroupNavDrawerPreview() {
         }
 
         Surface {
-            ModalDrawerSlot(
+            ModalNavigationDrawerSlot(
                 drawerState = drawerState,
                 menu = {
                     /*

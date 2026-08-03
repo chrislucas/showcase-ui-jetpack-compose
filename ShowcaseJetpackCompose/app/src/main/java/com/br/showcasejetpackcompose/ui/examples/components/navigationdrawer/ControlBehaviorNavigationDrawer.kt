@@ -65,7 +65,7 @@ fun ModalDrawerControlBehavior() {
         }
     }
 
-    ModalDrawerSlot(
+    ModalNavigationDrawerSlot(
         drawerState = drawerState,
         menu = menu,
         screen = screen

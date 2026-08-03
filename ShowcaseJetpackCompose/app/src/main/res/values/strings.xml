@@ -4,4 +4,6 @@
     <string name="cd_launcher_placeholder_icon">Ícone de exemplo carregado de drawable</string>
     <string name="input_text_only_numbers">Somente números</string>
     <string name="title_activity_google_snippets_studies">GoogleSnippetsStudiesActivity</string>
+    <string name="title_activity_responsive_navigation_drawer">ResponsiveNavigationDrawerActivity
+    </string>
 </resources>

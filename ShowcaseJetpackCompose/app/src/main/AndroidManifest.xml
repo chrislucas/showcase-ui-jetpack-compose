@@ -31,6 +31,17 @@
             android:label="@string/title_activity_google_snippets_studies"
             android:theme="@style/Theme.ShowcaseJetpackCompose"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.examples.components.navigationdrawer.responsive.ResponsiveNavigationDrawerActivity"
+            android:exported="true"
+            android:label="@string/title_activity_responsive_navigation_drawer"
+            android:theme="@style/Theme.ShowcaseJetpackCompose"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
     </application>
 
 </manifest>
