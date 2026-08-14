@@ -27,12 +27,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import com.br.showcasejetpackcompose.ui.examples.components.navigationdrawer.ModalNavigationDrawerSlot
-import com.br.showcasejetpackcompose.ui.examples.components.navigationdrawer.PermanentNavigationDrawerSlot
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.br.justcomposelabs.tutorial.medium.multiplespreviews.DevicePreview
 import com.br.justcomposelabs.tutorial.medium.multiplespreviews.UiModePreview
+import com.br.showcasejetpackcompose.ui.examples.components.navigationdrawer.ModalNavigationDrawerSlot
+import com.br.showcasejetpackcompose.ui.examples.components.navigationdrawer.PermanentNavigationDrawerSlot
 import com.br.showcasejetpackcompose.ui.theme.ShowcaseJetpackComposeTheme
 import kotlinx.coroutines.launch
 
@@ -124,7 +124,6 @@ fun ResponsiveApp(windowWidthSizeClass: WindowWidthSizeClass) {
     }
 }
 
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ScreenContent(
@@ -190,7 +189,6 @@ private fun ResponsiveAppExpandedPreview() {
         ResponsiveApp(windowWidthSizeClass = WindowWidthSizeClass.Expanded)
     }
 }
-
 
 @DevicePreview
 @UiModePreview
