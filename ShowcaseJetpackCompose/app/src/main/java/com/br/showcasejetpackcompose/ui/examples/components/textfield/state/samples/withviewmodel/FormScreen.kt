@@ -1,0 +1,65 @@
+package com.br.showcasejetpackcompose.ui.examples.components.textfield.state.samples.withviewmodel
+
+import android.widget.Toast
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
+
+
+@Preview(showBackground = true)
+@Composable
+fun FormScreen(viewModel: FormViewModel = viewModel()) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .imePadding()
+            .navigationBarsPadding()
+    ) {
+        OutlinedTextField(
+            state = viewModel.nameState,
+            isError = viewModel.isValidName,
+            label = {
+                Text(text = "Nome")
+            },
+            supportingText = {
+                if (!viewModel.isValidName) {
+                    Text(text = "Nome inválido")
+                }
+            }
+        )
+
+        Button(
+            onClick = { viewModel.cleanFieldName() },
+            shape = RectangleShape,
+            modifier = Modifier.fillMaxSize()
+        ) {
+            Text(text = "Limpar")
+        }
+
+        val ctx = LocalContext.current
+        Button(
+            onClick = {
+                Toast.makeText(
+                    ctx,
+                    "Enviar: ${viewModel.nameState.text}",
+                    Toast.LENGTH_SHORT
+                ).show()
+            },
+            shape = RectangleShape,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = "Enviar")
+        }
+    }
+}
