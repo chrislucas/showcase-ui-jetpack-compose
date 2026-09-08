@@ -45,9 +45,20 @@ data class ProfileUiState(
 data class ProfileTextFieldState(
     val name: TextFieldState = TextFieldState(),
     val age: TextFieldState = TextFieldState(),
-)
+) {
+    // Getters computados reativos: como name.text e age.text leem o estado do Snapshot do Compose,
+    // qualquer Composable que ler nameText ou ageValue se re-desenhará automaticamente quando o texto mudar.
+    val nameText: String get() = name.text.toString()
+    val ageValue: Int get() = age.text.toString().toIntOrNull() ?: 0
+}
 
 class ProfileViewModel : ViewModel() {
+    /*
+        Jeito redundante, mantendo duas data class para gerenciar
+        o estado da UI.
+
+        Fiz dessa forma só como laboratório para testar o snapshotFlow
+     */
 
     val profileTextFieldState = MutableStateFlow(ProfileTextFieldState())
 
