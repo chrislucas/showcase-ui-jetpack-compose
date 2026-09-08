@@ -12,7 +12,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import com.br.showcasejetpackcompose.ui.theme.ShowcaseJetpackComposeTheme
 
-
 // Filtro customizado reutilizável para aceitar apenas números
 val InputTransformation.Companion.onlyDigits: InputTransformation
     get() = InputTransformation {

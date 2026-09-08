@@ -82,7 +82,6 @@ class ProfileViewModel : ViewModel() {
 
 @Composable
 fun ProfileScreen(viewModel: ProfileViewModel = viewModel()) {
-
     val profileTextFieldState by viewModel.profileTextFieldState.collectAsStateWithLifecycle()
     val profileUiState by viewModel.profileUiState.collectAsStateWithLifecycle()
 
@@ -102,7 +101,6 @@ fun ProfileScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -127,7 +125,6 @@ fun ProfileScreen(
                 lineLimits = TextFieldLineLimits.SingleLine,
             )
         }
-
 
         Row(
             horizontalArrangement = Arrangement.spacedBy(10.dp),

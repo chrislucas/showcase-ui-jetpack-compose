@@ -68,11 +68,9 @@ fun InsertLineBreakText() {
     )
 }
 
-
-
 @Composable
 fun TextSample(samples: Map<String, @Composable () -> Unit>) {
-    MaterialTheme() {
+    MaterialTheme {
         Box(
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.background)
@@ -86,7 +84,7 @@ fun TextSample(samples: Map<String, @Composable () -> Unit>) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
 
-                        ) {
+                    ) {
                         /*
                          * COMO O ROW E O fillMaxWidth() COMPORTAM-SE AQUI:
                          * 1. O Row mede os elementos em ordem de declaração (da esquerda para a direita).

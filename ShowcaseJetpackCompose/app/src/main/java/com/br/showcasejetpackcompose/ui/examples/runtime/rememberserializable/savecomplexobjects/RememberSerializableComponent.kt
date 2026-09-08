@@ -79,7 +79,6 @@ fun RememberSerializableProfileScreen() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -105,7 +104,6 @@ fun RememberSerializableProfileScreen() {
             )
         }
 
-
         Row(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -115,7 +113,6 @@ fun RememberSerializableProfileScreen() {
         }
     }
 }
-
 
 @Composable
 fun NameComponent(name: String) {
@@ -149,7 +146,3 @@ private fun RememberSerializableProfileScreenPreview() {
         RememberSerializableProfileScreen()
     }
 }
-
-
-
-

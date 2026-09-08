@@ -14,11 +14,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import com.br.showcasejetpackcompose.ui.examples.components.textfield.onlyDigits
 
-
 @Preview(showBackground = true)
 @Composable
 fun AllKeyBoardOptions() {
-
     Column(modifier = Modifier.fillMaxWidth()) {
         OutlinedTextField(
             state = rememberTextFieldState(),

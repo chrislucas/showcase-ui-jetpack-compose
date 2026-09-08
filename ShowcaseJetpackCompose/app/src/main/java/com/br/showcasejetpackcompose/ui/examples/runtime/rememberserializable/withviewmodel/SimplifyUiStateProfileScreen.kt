@@ -31,7 +31,6 @@ import com.br.showcasejetpackcompose.ui.theme.ShowcaseJetpackComposeTheme
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
-
 // Abordagem Simplificada 1 (Manual via snapshotFlow):
 // O TextFieldState gerencia o estado no Snapshot do Compose.
 // A ViewModel observa as alterações com snapshotFlow e atualiza o SavedStateHandle.
@@ -114,7 +113,6 @@ fun SimpleProfileScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -139,7 +137,6 @@ fun SimpleProfileScreen(
                 lineLimits = TextFieldLineLimits.SingleLine,
             )
         }
-
 
         Row(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
