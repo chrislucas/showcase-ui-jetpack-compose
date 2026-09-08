@@ -1,6 +1,7 @@
 package com.br.showcasejetpackcompose.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -50,13 +51,13 @@ fun MainScreen(
             drawerState = drawerState,
             drawerContent = {
                 ModalDrawerSheet {
-                    androidx.compose.foundation.layout.Spacer(modifier = Modifier.padding(8.dp))
+                    Spacer(modifier = Modifier.padding(8.dp))
                     Text(
                         text = "Showcase Compose",
                         modifier = Modifier.padding(16.dp),
                         style = MaterialTheme.typography.titleLarge
                     )
-                    androidx.compose.foundation.layout.Spacer(modifier = Modifier.padding(8.dp))
+                    Spacer(modifier = Modifier.padding(8.dp))
                     DrawerItem(
                         label = "Components",
                         icon = Icons.Rounded.Widgets,

@@ -82,6 +82,7 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material3.window.sizing)
+    implementation(libs.androidx.compose.runtime.saveable)
     implementation(libs.androidx.constraintlayout.compose)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
@@ -192,7 +193,7 @@ tasks.withType<Detekt>().configureEach {
     }
 }
 
-val detektProjectBaseline by tasks.registering(DetektCreateBaselineTask::class) {
+tasks.register<DetektCreateBaselineTask>("detektProjectBaseline") {
     description = "Overrides current baseline."
     buildUponDefaultConfig.set(true)
     ignoreFailures.set(true)

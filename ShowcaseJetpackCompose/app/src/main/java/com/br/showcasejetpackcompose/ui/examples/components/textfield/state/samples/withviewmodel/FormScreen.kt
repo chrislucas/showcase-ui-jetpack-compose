@@ -16,7 +16,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 
-
 @Preview(showBackground = true)
 @Composable
 fun FormScreen(viewModel: FormViewModel = viewModel()) {

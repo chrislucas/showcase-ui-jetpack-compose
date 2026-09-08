@@ -46,7 +46,8 @@ fun SimpleTextFieldState() {
                     Toast.LENGTH_SHORT
                 ).show()
             },
-            shape = RectangleShape, modifier = Modifier.fillMaxWidth()
+            shape = RectangleShape,
+            modifier = Modifier.fillMaxWidth()
         ) {
             Text("Show Toast")
         }

@@ -29,8 +29,7 @@ import kotlinx.coroutines.launch
     na ViewModel através da função edit {}.
  */
 
-
-class FormViewModel: ViewModel() {
+class FormViewModel : ViewModel() {
     val nameState = TextFieldState()
 
     var isValidName by mutableStateOf(false)

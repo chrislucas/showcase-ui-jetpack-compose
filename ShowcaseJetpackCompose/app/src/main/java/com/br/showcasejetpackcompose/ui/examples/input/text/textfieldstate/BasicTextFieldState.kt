@@ -8,11 +8,10 @@ import androidx.compose.ui.tooling.preview.Preview
 
 /**
  *
-    Como usar o TextFieldState do TextField do composable
+ Como usar o TextFieldState do TextField do composable
  * @see com.br.showcasejetpackcompose.ui.examples.components.textfield.state.BasicTextInputSearch
  * @see com.br.showcasejetpackcompose.ui.examples.components.textfield.state.SimpleTextFieldState
  */
-
 
 @Preview(showBackground = true)
 @Composable
