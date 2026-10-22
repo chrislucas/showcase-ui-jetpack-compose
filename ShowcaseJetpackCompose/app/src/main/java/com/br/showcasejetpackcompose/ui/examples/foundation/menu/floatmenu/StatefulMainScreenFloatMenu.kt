@@ -1,17 +1,33 @@
 package com.br.showcasejetpackcompose.ui.examples.foundation.menu.floatmenu
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -21,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
@@ -29,30 +46,53 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.PreviewParameterProvider
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /*
     Criar um menu flutuante de float buttons com efeito de expandir e retrair em
     jetpack compose para usar no Scaffold
 
-    https://gemini.google.com/app/19d605338e7f5461
+    https://share.google/aimode/CtEPxWJuQUVGyqKdv
  */
+
+
+data class FloatingMenuItemModel(
+    val icon: ImageVector,
+    val label: String,
+    val onClick: () -> Unit
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Preview(showBackground = true)
 @Composable
-fun StatefulMainScreenFloatMenu() {
+fun StatefulMainScreenExpandableFloatingMenu() {
     var isMenuExpanded by remember { mutableStateOf(false) }
+    val onDismiss = { isMenuExpanded = false }
+
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             topBar = {
-                TopAppBar(title = { Text(text = "Float menu Expandable") })
+                TopAppBar(title = { Text(text = "Expandable Float menu ") })
             },
             floatingActionButton = {
-                FloatMenuComponent(
+                ExpandableFloatingMenu(
                     isExpanded = isMenuExpanded,
+                    items = listOf(
+                        FloatingMenuItemModel(
+                            icon = Icons.Default.Add,
+                            label = "Adicionar",
+                            onClick = onDismiss
+                        ),
+                        FloatingMenuItemModel(
+                            icon = Icons.Default.Remove,
+                            label = "Remover",
+                            onClick = onDismiss
+                        )
+                    ),
                     onToggleMenu = { isMenuExpanded = !isMenuExpanded },
-                    onDismiss = { isMenuExpanded = false }
                 )
             }
         ) { paddingValues ->
@@ -95,10 +135,14 @@ internal fun OverlayComponent(
         modifier = Modifier
             .fillMaxSize()
             .background(
-                color = Color.Black.copy(alpha = 0.5f)
+                color = Color.Black.copy(alpha = 0.6f)
             )
             .clickable(
                 /*
+                    O que significa esses 2 argumentos na função clickable?
+                        - indication = null
+                        - interactionSource = remember {MutableInteractionSource()},
+
                     Os 2 argumentos abaixo servem para remover o efeito de ripple (onda) do clique
                     e silenciar interações visuais no componente, no caso um Box Overlay
                     (Fundo escuro de bloqueio de tela)
@@ -143,10 +187,10 @@ internal fun OverlayComponent(
 }
 
 @Composable
-fun FloatMenuComponent(
+internal fun ExpandableFloatingMenu(
     isExpanded: Boolean,
     onToggleMenu: () -> Unit,
-    onDismiss: () -> Unit,
+    items: List<FloatingMenuItemModel>,
     modifier: Modifier = Modifier
 ) {
     val rotationAngles by animateFloatAsState(
@@ -180,12 +224,109 @@ fun FloatMenuComponent(
          */
         label = "rotationAngleMainFloatButton"
     )
+
+    Column(
+        modifier = modifier.padding(16.dp),
+        horizontalAlignment = Alignment.End,
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+
+        val finiteAnimationSpec: FiniteAnimationSpec<Float> = tween(durationMillis = 200)
+        val enterAnimation = fadeIn(animationSpec = finiteAnimationSpec) + expandVertically(
+            expandFrom = Alignment.Bottom
+        ) + scaleIn()
+
+        val exitAnimation = fadeOut(animationSpec = finiteAnimationSpec) + shrinkVertically(
+            shrinkTowards = Alignment.Bottom
+        ) + scaleOut()
+
+        AnimatedVisibility(
+            isExpanded,
+            enter = enterAnimation,
+            exit = exitAnimation
+        ) {
+            Column(
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+
+                items.forEach { item ->
+                    FloatingMenuItem(
+                        label = item.label,
+                        icon = item.icon,
+                        onClick = item.onClick
+                    )
+                }
+            }
+        }
+
+        FloatingActionButton(onClick = onToggleMenu) {
+            Icon(
+                imageVector = Icons.Default.Add,
+                contentDescription = "Toggle Menu",
+                modifier = Modifier.rotate(rotationAngles)
+            )
+        }
+    }
 }
 
+
+class MenuExpandedStateProvider : PreviewParameterProvider<Boolean> {
+    override val values = sequenceOf(true, false)
+}
+
+
+@Preview(showBackground = true)
 @Composable
-fun SecondaryFabItem(
+private fun ExpandableFloatingMenuPreview(
+    @PreviewParameter(provider = MenuExpandedStateProvider::class) isExpanded: Boolean
+) {
+    MaterialTheme {
+        ExpandableFloatingMenu(
+            isExpanded = isExpanded,
+            items = listOf(
+                FloatingMenuItemModel(
+                    icon = Icons.Default.Add,
+                    label = "Adicionar",
+                    onClick = {}
+                ),
+                FloatingMenuItemModel(
+                    icon = Icons.Default.Remove,
+                    label = "Remover",
+                    onClick = {}
+                )
+            ),
+            onToggleMenu = {},
+        )
+    }
+}
+
+
+@Composable
+fun FloatingMenuItem(
     label: String,
     icon: ImageVector,
     onClick: () -> Unit
 ) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            text = label,
+            style = TextStyle(
+                fontSize = 14.sp,
+                fontStyle = FontStyle.Italic,
+                fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily.Monospace
+            )
+        )
+
+        SmallFloatingActionButton(onClick = onClick) {
+            Icon(
+                imageVector = icon,
+                contentDescription = label
+            )
+        }
+    }
 }

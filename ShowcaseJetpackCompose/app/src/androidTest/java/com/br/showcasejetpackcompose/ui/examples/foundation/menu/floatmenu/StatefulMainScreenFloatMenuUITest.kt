@@ -1,6 +1,5 @@
 package com.br.showcasejetpackcompose.ui.examples.foundation.menu.floatmenu
 
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -17,7 +16,7 @@ class StatefulMainScreenFloatMenuUITest {
     @Test
     fun test() {
         composeRule.setContent {
-            StatefulMainScreenFloatMenu()
+            StatefulMainScreenExpandableFloatingMenu()
         }
     }
 }
