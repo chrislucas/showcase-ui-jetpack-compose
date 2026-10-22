@@ -60,7 +60,6 @@ data class FabMenuItem(
 @Composable
 fun StatefulExpandableFabMenuScreen() {
     var isMenuExpanded by remember { mutableStateOf(false) }
-
     val menuItems = remember {
         listOf(
             FabMenuItem(
