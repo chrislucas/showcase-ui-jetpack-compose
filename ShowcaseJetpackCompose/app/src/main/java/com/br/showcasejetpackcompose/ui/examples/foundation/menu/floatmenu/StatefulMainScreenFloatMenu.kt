@@ -69,7 +69,7 @@ data class FloatingMenuItemModel(
 @Composable
 fun StatefulMainScreenExpandableFloatingMenu() {
     var isMenuExpanded by remember { mutableStateOf(false) }
-    val onDismiss = { isMenuExpanded = false }
+    var showOverlayComponent by remember { mutableStateOf(false) }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
@@ -83,15 +83,18 @@ fun StatefulMainScreenExpandableFloatingMenu() {
                         FloatingMenuItemModel(
                             icon = Icons.Default.Add,
                             label = "Adicionar",
-                            onClick = onDismiss
+                            onClick = {}
                         ),
                         FloatingMenuItemModel(
                             icon = Icons.Default.Remove,
                             label = "Remover",
-                            onClick = onDismiss
+                            onClick = {}
                         )
                     ),
-                    onToggleMenu = { isMenuExpanded = !isMenuExpanded },
+                    onToggleMenu = {
+                        isMenuExpanded = !isMenuExpanded
+                        showOverlayComponent = isMenuExpanded && !showOverlayComponent
+                    },
                 )
             }
         ) { paddingValues ->
@@ -114,12 +117,12 @@ fun StatefulMainScreenExpandableFloatingMenu() {
         }
 
         AnimatedVisibility(
-            visible = isMenuExpanded,
+            visible = showOverlayComponent,
             enter = fadeIn(),
             exit = fadeOut()
         ) {
             OverlayComponent(textContentOverlay = "Overlay Content") {
-                isMenuExpanded = false
+                showOverlayComponent = !showOverlayComponent
             }
         }
     }
