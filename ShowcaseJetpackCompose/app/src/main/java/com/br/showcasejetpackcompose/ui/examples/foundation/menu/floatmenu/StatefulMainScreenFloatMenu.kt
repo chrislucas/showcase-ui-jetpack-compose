@@ -58,7 +58,6 @@ import androidx.compose.ui.unit.sp
     https://share.google/aimode/CtEPxWJuQUVGyqKdv
  */
 
-
 data class FloatingMenuItemModel(
     val icon: ImageVector,
     val label: String,
@@ -230,7 +229,6 @@ internal fun ExpandableFloatingMenu(
         horizontalAlignment = Alignment.End,
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-
         val finiteAnimationSpec: FiniteAnimationSpec<Float> = tween(durationMillis = 200)
         val enterAnimation = fadeIn(animationSpec = finiteAnimationSpec) + expandVertically(
             expandFrom = Alignment.Bottom
@@ -249,7 +247,6 @@ internal fun ExpandableFloatingMenu(
                 horizontalAlignment = Alignment.End,
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-
                 items.forEach { item ->
                     FloatingMenuItem(
                         label = item.label,
@@ -270,11 +267,9 @@ internal fun ExpandableFloatingMenu(
     }
 }
 
-
 class MenuExpandedStateProvider : PreviewParameterProvider<Boolean> {
     override val values = sequenceOf(true, false)
 }
-
 
 @Preview(showBackground = true)
 @Composable
@@ -300,7 +295,6 @@ private fun ExpandableFloatingMenuPreview(
         )
     }
 }
-
 
 @Composable
 fun FloatingMenuItem(

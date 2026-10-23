@@ -126,6 +126,8 @@ dependencies {
     testImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
+    implementation("org.maplibre.gl:android-sdk:13.7.1")
+
     // JUnit
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.runner)

@@ -175,7 +175,6 @@ fun ExpandableFabMenu(
                 items.forEach { item ->
                     FabMenuItemComponent(item) {
                         item.onClick()
-                        onExpandedChange(false)
                     }
                 }
             }
