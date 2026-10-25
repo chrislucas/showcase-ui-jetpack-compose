@@ -147,7 +147,6 @@ fun SonarButtonScreen() {
             maxRadiusPx = 300f
         )
     }
-
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Box(
             modifier = Modifier
@@ -163,7 +162,6 @@ fun SonarButtonScreen() {
             contentAlignment = Alignment.Center
         ) {
             Text(text = "Clicked!", color = Color.White)
-
         }
     }
 }
