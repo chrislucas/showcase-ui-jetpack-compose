@@ -63,7 +63,8 @@ import androidx.compose.ui.tooling.preview.Preview
  */
 class CircleNode(var color: Color) : DrawModifierNode, Modifier.Node() {
     override fun ContentDrawScope.draw() {
-        drawCircle(color = color,
+        drawCircle(
+            color = color,
             radius = size.minDimension / 2f,
             center = center
         )
@@ -126,7 +127,6 @@ data class CircleElement(val color: Color) : ModifierNodeElement<CircleNode>() {
  */
 fun Modifier.circle(color: Color) = this then CircleElement(color)
 
-
 /*
     4. O uso
 
@@ -156,5 +156,3 @@ fun DrawModifierNodeSample() {
         // Conteúdo da Box
     }
 }
-
-

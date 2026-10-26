@@ -39,7 +39,6 @@ data class SonarIndication(
     }
 }
 
-
 private class SonarNode(
     private val interactionSource: InteractionSource,
     private val color: Color,
@@ -89,7 +88,6 @@ private class SonarNode(
         }
     }
 
-
     override fun ContentDrawScope.draw() {
         // Desenha o conteúdo original primeiro
         drawContent()
@@ -109,7 +107,7 @@ private class SonarNode(
             /*
     Efeito 2
     Uma segunda onda menor e atrasada para dar profundidade
- */
+             */
 
             if (progression > 0.3f) {
                 val delayedProgress = (progression - 0.2f) / 0.8f // normaliza para 0 a 1
@@ -128,14 +126,13 @@ private class SonarNode(
                 Um preenchimento solido bem suave expandido no centro
              */
             drawCircle(
-                color = color.copy(alpha * .1f),  //color.copy(alpha = 0.1f * (1f - progression)),
-                radius = currentRadius,         //progression * maxRadiusPx * 0.5f,
+                color = color.copy(alpha * .1f), // color.copy(alpha = 0.1f * (1f - progression)),
+                radius = currentRadius, // progression * maxRadiusPx * 0.5f,
                 center = tapOffset
             )
         }
     }
 }
-
 
 @Preview(showBackground = true)
 @Composable

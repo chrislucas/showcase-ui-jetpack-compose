@@ -53,7 +53,6 @@ import kotlinx.coroutines.launch
 
  */
 
-
 /*
     A fabrica que compose usará para instanciar o efeito
  */
@@ -66,7 +65,6 @@ data class NeonBorderIndication(
         return NeonBorderNode(interactionSource, glowColor, strokeWidthPx)
     }
 }
-
 
 /*
     O nó que ecuta o estado reativo de toque e desenha formas personalizadas
@@ -140,7 +138,6 @@ class NeonBorderNode(
     }
 }
 
-
 @Preview(showBackground = true, showSystemUi = false)
 @Composable
 fun CustomIndicatorScreen() {
@@ -155,7 +152,6 @@ fun CustomIndicatorScreen() {
                 .size(200.dp)
                 .clip(RoundedCornerShape(12.dp))
                 .background(Color(0xFF1E1E24))
-
                 /*
                     Vinculamos a nossa IndicationNodeFactory personalizada ao Modifier.clickable
                  */
@@ -163,7 +159,6 @@ fun CustomIndicatorScreen() {
                     interactionSource = interactionSource,
                     indication = customIndication
                 ) {
-
                 }
                 .padding(
                     horizontal = 24.dp,

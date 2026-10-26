@@ -1,4 +1,4 @@
-package com.br.showcasejetpackcompose.ui.examples.input.modifler.drawmodifiernode.screensonar.v1
+package com.br.showcasejetpackcompose.ui.examples.input.modifler.drawmodifiernode.sonar.screensonar
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -25,15 +25,14 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.node.DelegatableNode
 import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import kotlin.math.hypot
 import kotlin.math.max
-import kotlinx.coroutines.launch
 
 /*
     como fazer o sonar mudar de cor dependendo da força e se propagar para tela inteira,
@@ -47,7 +46,6 @@ import kotlinx.coroutines.launch
     O Jetpack compose expões pressao do toque pelo campo pressure dentro do evento Press.
     Juntando isso ao cálculo dinâmico  das dimensoes da tela, conseguimos o efeito desejado
  */
-
 
 /*
     Farica que recebe as paletas de cores para transicao baseada na forca
@@ -182,7 +180,6 @@ private class MultiColorScreenSonarNode(
              return lerp(startColor, endColor, localProgress)/
          */
 
-
         /*
             LERP MANUAL (interpolação linear componente a componente)
 
@@ -283,7 +280,9 @@ fun MultiColorSonarScreen() {
     }
 
     Box(
-        modifier = Modifier.fillMaxSize().background(Color(0xFF070B12)),
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF070B12)),
         contentAlignment = Alignment.Center
     ) {
         Box(

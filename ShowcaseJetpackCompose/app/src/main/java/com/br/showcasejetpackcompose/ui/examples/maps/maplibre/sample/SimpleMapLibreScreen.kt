@@ -10,6 +10,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
@@ -34,7 +35,7 @@ fun SimpleMapLibreScreen(
     // Guarda a referência do mapa, obtida de forma assíncrona em getMapAsync,
     // para que os botões de zoom possam controlar a câmera.
     var mapLibreMap by remember { mutableStateOf<MapLibreMap?>(null) }
-    var isMenuExpanded by remember { mutableStateOf(false) }
+    var isMenuExpanded by rememberSaveable { mutableStateOf(false) }
 
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -54,7 +55,20 @@ fun SimpleMapLibreScreen(
         }
     }
 
-    mapView.getMapAsync { map ->  }
+    mapView.getMapAsync { map ->
+        mapLibreMap = map
+        map.cameraPosition = CameraPosition.Builder()
+            .target(LatLng(-23.5053423, -46.3602821))
+            .zoom(4.0)
+            .build()
+
+        map.setStyle(
+            Style.Builder().fromUri("https://demotiles.maplibre.org/style.json")
+        ) { style ->
+            // O mapa está carregado e pronto!
+            // Aqui você pode adicionar marcadores, linhas ou mover a câmera.
+        }
+    }
 
     val zoomMenuItems = remember(mapLibreMap) {
         listOf(
@@ -72,23 +86,6 @@ fun SimpleMapLibreScreen(
                 onClick = { mapLibreMap?.animateCamera(CameraUpdateFactory.zoomOut()) }
             )
         )
-    }
-
-
-
-    mapView.getMapAsync { map ->
-        mapLibreMap = map
-        map.cameraPosition = CameraPosition.Builder()
-            .target(LatLng(-23.5053423, -46.3602821))
-            .zoom(4.0)
-            .build()
-
-        map.setStyle(
-            Style.Builder().fromUri("https://demotiles.maplibre.org/style.json")
-        ) { style ->
-            // O mapa está carregado e pronto!
-            // Aqui você pode adicionar marcadores, linhas ou mover a câmera.
-        }
     }
 
     Scaffold(

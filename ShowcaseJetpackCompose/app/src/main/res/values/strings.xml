@@ -7,4 +7,6 @@
     <string name="title_activity_responsive_navigation_drawer">ResponsiveNavigationDrawerActivity
     </string>
     <string name="title_activity_sample_map_libre_view">SampleMapLibreViewActivity</string>
+    <string name="title_activity_map_libre_with_list_saver">MapLibreWithListSaverActivity</string>
+    <string name="title_activity_map_libre_with_view_model">MapLibreWithViewModelActivity</string>
 </resources>
