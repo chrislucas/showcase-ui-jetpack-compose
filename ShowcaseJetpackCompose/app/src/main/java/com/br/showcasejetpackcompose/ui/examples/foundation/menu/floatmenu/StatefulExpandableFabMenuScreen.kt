@@ -1,5 +1,7 @@
 package com.br.showcasejetpackcompose.ui.examples.foundation.menu.floatmenu
 
+import android.content.Context
+import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -40,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
@@ -56,26 +59,41 @@ data class FabMenuItem(
     val onClick: () -> Unit
 )
 
+fun Context.showToastMessage(message: String) = Toast.makeText(
+    this,
+    message,
+    Toast.LENGTH_SHORT
+).show()
+
 @Preview(showBackground = true)
 @Composable
 fun StatefulExpandableFabMenuScreen() {
     var isMenuExpanded by remember { mutableStateOf(false) }
+    val ctx = LocalContext.current
+
+
     val menuItems = remember {
         listOf(
             FabMenuItem(
                 icon = Icons.Filled.Add,
                 label = "Add",
-                onClick = { isMenuExpanded = false }
+                onClick = {
+                    ctx.showToastMessage("Add clicked")
+                }
             ),
             FabMenuItem(
                 icon = Icons.Filled.Refresh,
                 label = "Refresh",
-                onClick = { isMenuExpanded = false }
+                onClick = {
+                    ctx.showToastMessage("Refresh clicked")
+                }
             ),
             FabMenuItem(
                 icon = Icons.Filled.Remove,
                 label = "Remove",
-                onClick = { isMenuExpanded = false }
+                onClick = {
+                    ctx.showToastMessage("Remove clicked")
+                }
             )
         )
     }
@@ -117,16 +135,16 @@ private fun BoxOverlay(isVisible: Boolean, onClick: () -> Unit) {
                 .clickable(
                     /**
                      * @see OverlayComponent
-                     Se removermos o parâmetro indication, definirmos como null, precisamos
-                     indicar um InteractionSource para o modifier.clickable. Remover o indication
-                     significa tirar o efeito visual Ripple (Propagacao de onda) do componente,
-                     e ai precisamos indicar um InteractionSource personalizado para o componente
-                     registrar que ocorreu uma interacao partindo do usuario (cklick, arrasto)
+                    Se removermos o parâmetro indication, definirmos como null, precisamos
+                    indicar um InteractionSource para o modifier.clickable. Remover o indication
+                    significa tirar o efeito visual Ripple (Propagacao de onda) do componente,
+                    e ai precisamos indicar um InteractionSource personalizado para o componente
+                    registrar que ocorreu uma interacao partindo do usuario (cklick, arrasto)
 
-                     - MutableInterationSource:
-                     - Funciona como um "livro de registro" que rastreia
-                     os estados do componente (se ele esta sendo prssionado,
-                     arrastado, focado)
+                    - MutableInterationSource:
+                    - Funciona como um "livro de registro" que rastreia
+                    os estados do componente (se ele esta sendo prssionado,
+                    arrastado, focado)
                      */
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null
@@ -157,10 +175,10 @@ fun ExpandableFabMenu(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         val fadeInAnimationSpec = fadeIn(tween(durationMillis = 200)) +
-            expandVertically(expandFrom = Alignment.Bottom) + scaleIn()
+                expandVertically(expandFrom = Alignment.Bottom) + scaleIn()
 
         val fadeOutAnimationSpec = fadeOut(tween(durationMillis = 200)) +
-            shrinkVertically(shrinkTowards = Alignment.Bottom) + scaleOut()
+                shrinkVertically(shrinkTowards = Alignment.Bottom) + scaleOut()
 
         AnimatedVisibility(
             visible = expanded,

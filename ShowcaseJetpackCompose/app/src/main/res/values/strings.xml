@@ -9,4 +9,10 @@
     <string name="title_activity_sample_map_libre_view">SampleMapLibreViewActivity</string>
     <string name="title_activity_map_libre_with_list_saver">MapLibreWithListSaverActivity</string>
     <string name="title_activity_map_libre_with_view_model">MapLibreWithViewModelActivity</string>
+    <string name="title_activity_map_libre_load_from_json">MapLibreLoadFromJsonActivity</string>
+
+    <string name="map_unavailable_title">Não foi possível carregar o mapa</string>
+    <string name="map_unavailable_message">
+        O servidor de mapas não respondeu. Verifique a conexão com a rede da FKS e tente de novo.
+    </string>
 </resources>
