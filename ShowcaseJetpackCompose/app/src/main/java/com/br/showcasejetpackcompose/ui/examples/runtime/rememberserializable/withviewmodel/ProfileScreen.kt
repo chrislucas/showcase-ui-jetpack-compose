@@ -30,6 +30,7 @@ import com.br.showcasejetpackcompose.ui.theme.ShowcaseJetpackComposeTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 
 data class ProfileUiState(
@@ -60,7 +61,10 @@ class ProfileViewModel : ViewModel() {
         Fiz dessa forma só como laboratório para testar o snapshotFlow
      */
 
-    val profileTextFieldState = MutableStateFlow(ProfileTextFieldState())
+    private val _profileTextFieldState = MutableStateFlow(ProfileTextFieldState())
+
+    val profileTextFieldState: StateFlow<ProfileTextFieldState> =
+        _profileTextFieldState.asStateFlow()
 
     // snapshotFlow: Converte leituras de estado do Compose (como o estado interno do TextFieldState)
     // em um Flow reativo do Kotlin. Sempre que name.text ou age.text mudam, o snapshotFlow
@@ -72,11 +76,11 @@ class ProfileViewModel : ViewModel() {
     // O tempo limite de 5000ms (5 segundos) garante que se a UI for temporariamente destruída
     // (ex: durante uma rotação de tela), o Flow upstream não seja cancelado desnecessariamente imediatamente.
     val profileUiState: StateFlow<ProfileUiState> = snapshotFlow {
-        ProfileUiState(profileTextFieldState.value)
+        ProfileUiState(_profileTextFieldState.value)
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
-        initialValue = ProfileUiState(profileTextFieldState.value)
+        initialValue = ProfileUiState(_profileTextFieldState.value)
     )
 }
 

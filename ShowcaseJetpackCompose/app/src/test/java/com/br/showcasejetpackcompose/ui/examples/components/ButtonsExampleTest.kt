@@ -2,6 +2,7 @@ package com.br.showcasejetpackcompose.ui.examples.components
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
+import com.br.showcasejetpackcompose.ui.examples.components.button.ButtonsExample
 import com.br.showcasejetpackcompose.ui.theme.ShowcaseJetpackComposeTheme
 import org.junit.Rule
 import org.junit.Test
@@ -10,7 +11,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * Unit tests for [ButtonsExample] using Robolectric to run on the JVM.
+ * Unit tests for [com.br.showcasejetpackcompose.ui.examples.components.button.ButtonsExample] using Robolectric to run on the JVM.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])

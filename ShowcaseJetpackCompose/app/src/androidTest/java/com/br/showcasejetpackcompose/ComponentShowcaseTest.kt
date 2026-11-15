@@ -2,7 +2,7 @@ package com.br.showcasejetpackcompose
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
-import com.br.showcasejetpackcompose.ui.examples.components.ButtonsExample
+import com.br.showcasejetpackcompose.ui.examples.components.button.ButtonsExample
 import com.br.showcasejetpackcompose.ui.examples.components.CardsExample
 import com.br.showcasejetpackcompose.ui.examples.components.ChipsExample
 import com.br.showcasejetpackcompose.ui.examples.foundation.GridExample

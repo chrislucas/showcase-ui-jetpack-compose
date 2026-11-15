@@ -90,6 +90,53 @@
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.examples.input.text.basicsecuritytextfield.ui.StateBasedStatefulBasicSecurityTextFieldActivity"
+            android:exported="true"
+            android:label="@string/title_activity_state_based_stateful_basic_security_text_field"
+            android:theme="@style/Theme.ShowcaseJetpackCompose"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.examples.input.text.basicsecuritytextfield.ui.StateBasedStatelessBasicSecureTextFieldActivity"
+            android:exported="true"
+            android:label="@string/title_activity_state_based_stateless_basic_secure_text_field"
+            android:theme="@style/Theme.ShowcaseJetpackCompose"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.examples.states.derivatestate.feature.clockview.presentation.screen.SimpleClockComponentActivity"
+            android:exported="true"
+            android:label="@string/title_activity_simple_clock_component"
+            android:theme="@style/Theme.ShowcaseJetpackCompose"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.examples.states.derivatestate.feature.clockview.presentation.screen.LifecycleAwareClockComponentActivity"
+            android:exported="true"
+            android:label="@string/title_activity_lifecycle_aware_clock_component"
+            android:theme="@style/Theme.ShowcaseJetpackCompose"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>

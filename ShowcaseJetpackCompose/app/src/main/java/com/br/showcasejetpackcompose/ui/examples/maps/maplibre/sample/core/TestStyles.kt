@@ -2,7 +2,6 @@ package com.br.showcasejetpackcompose.ui.examples.maps.maplibre.sample.core
 
 import org.maplibre.android.maps.Style
 
-
 object TestStyles {
     const val DEMOTILES = "https://demotiles.maplibre.org/style.json"
 
@@ -13,7 +12,7 @@ object TestStyles {
     const val OPEN_FREE_MAP_BRIGHT = "https://tiles.openfreemap.org/styles/bright"
 
     private fun protoMaps(style: String): String {
-        return "https://api.protomaps.com/styles/v2/${style}.json?key=e761cc7daedf832a"
+        return "https://api.protomaps.com/styles/v2/$style.json?key=e761cc7daedf832a"
     }
     val PROTO_MAPS_LIGHT = protoMaps("light")
 

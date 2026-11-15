@@ -16,9 +16,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.br.showcasejetpackcompose.ui.components.ExampleGallery
 import com.br.showcasejetpackcompose.ui.examples.ExampleModel
-import com.br.showcasejetpackcompose.ui.examples.components.ButtonsExample
 import com.br.showcasejetpackcompose.ui.examples.components.CardsExample
 import com.br.showcasejetpackcompose.ui.examples.components.ChipsExample
+import com.br.showcasejetpackcompose.ui.examples.components.button.ButtonsExample
 import com.br.showcasejetpackcompose.ui.examples.foundation.BoxExample
 import com.br.showcasejetpackcompose.ui.examples.foundation.ColumnExample
 import com.br.showcasejetpackcompose.ui.examples.foundation.GridExample

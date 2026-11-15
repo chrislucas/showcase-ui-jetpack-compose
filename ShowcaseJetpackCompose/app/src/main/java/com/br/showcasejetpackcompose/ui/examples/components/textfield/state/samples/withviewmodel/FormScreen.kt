@@ -2,10 +2,12 @@ package com.br.showcasejetpackcompose.ui.examples.components.textfield.state.sam
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -14,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Preview(showBackground = true)
@@ -26,6 +29,7 @@ fun FormScreen(viewModel: FormViewModel = viewModel()) {
             .navigationBarsPadding()
     ) {
         OutlinedTextField(
+            modifier = Modifier.fillMaxWidth(),
             state = viewModel.nameState,
             isError = viewModel.isValidName,
             label = {
@@ -38,10 +42,16 @@ fun FormScreen(viewModel: FormViewModel = viewModel()) {
             }
         )
 
+        Spacer(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 16.dp)
+        )
+
         Button(
             onClick = { viewModel.cleanFieldName() },
             shape = RectangleShape,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxWidth()
         ) {
             Text(text = "Limpar")
         }

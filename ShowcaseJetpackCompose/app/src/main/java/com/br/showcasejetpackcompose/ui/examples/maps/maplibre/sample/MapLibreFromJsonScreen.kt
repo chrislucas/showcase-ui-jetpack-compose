@@ -8,7 +8,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -38,7 +37,6 @@ import com.br.showcasejetpackcompose.ui.examples.foundation.menu.floatmenu.FabMe
 import com.br.showcasejetpackcompose.ui.examples.maps.maplibre.MapCameraState
 import com.br.showcasejetpackcompose.ui.examples.maps.maplibre.MapCameraStateSaver
 import com.br.showcasejetpackcompose.ui.examples.maps.maplibre.sample.core.TestStyles
-import com.br.showcasejetpackcompose.ui.examples.maps.maplibre.sample.core.readMapLibreStyle
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
@@ -46,8 +44,8 @@ import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
 
-
 private val STYLE_URL = TestStyles.getPredefinedStyleWithFallback("Streets")
+
 @Composable
 fun MapLibreLoadFromJsonScreen(
     modifier: Modifier,
@@ -122,14 +120,13 @@ fun MapLibreLoadFromJsonScreen(
                 .bearing(0.0)
                 .tilt(0.0)
                 .build()
-            
+
             try {
-                //val styleJson = readMapLibreStyle(mapView.context)
+                // val styleJson = readMapLibreStyle(mapView.context)
                 map.setStyle(Style.Builder().fromUri(STYLE_URL))
             } catch (_: Exception) {
                 errorOnLoadMap.value = true
             }
-
 
             // Persiste a posição sempre que a câmera para de se mover.
             map.addOnCameraIdleListener {

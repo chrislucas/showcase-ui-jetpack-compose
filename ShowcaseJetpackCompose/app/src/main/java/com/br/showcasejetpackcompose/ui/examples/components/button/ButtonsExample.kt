@@ -1,4 +1,4 @@
-package com.br.showcasejetpackcompose.ui.examples.components
+package com.br.showcasejetpackcompose.ui.examples.components.button
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

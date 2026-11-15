@@ -15,4 +15,14 @@
     <string name="map_unavailable_message">
         O servidor de mapas não respondeu. Verifique a conexão com a rede da FKS e tente de novo.
     </string>
+    <string name="title_activity_state_based_stateful_basic_security_text_field">
+        StateBasedStatefulBasicSecurityTextFieldActivity
+    </string>
+    <string name="title_activity_state_based_stateless_basic_secure_text_field">
+        StateBasedStatelessBasicSecureTextFieldActivity
+    </string>
+    <string name="title_activity_simple_clock_component">SimpleClockComponentActivity</string>
+    <string name="title_activity_lifecycle_aware_clock_component">
+        LifecycleAwareClockComponentActivity
+    </string>
 </resources>
