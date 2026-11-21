@@ -8,6 +8,17 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.Flow
 
+/*
+    - qual a ordem do Lifecycle.State.STARTED
+        1. INITIALIZED (Estado inicial)
+        2. CREATED
+        3. STARTED
+        4. RESUMED
+        5. DESTROYED (Estado final)
+
+    Como criar um componente composable lifecycle aware a partir de um dado  Lifecycle.State ?
+ */
+
 @Composable
 fun <T> CollectEffect(
     effects: Flow<T>,

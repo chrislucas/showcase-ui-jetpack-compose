@@ -126,6 +126,7 @@
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
+
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -134,6 +135,22 @@
             android:exported="true"
             android:label="@string/title_activity_lifecycle_aware_clock_component"
             android:theme="@style/Theme.ShowcaseJetpackCompose"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.examples.states.derivatestate.feature.clockview.presentation.screen.TranslucidTestActivity"
+            android:exported="false"
+            android:label="@string/title_activity_translucid_test"
+            android:theme="@style/Theme.TransparentTest"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.examples.graphics.mesh.presentation.screen.MeshGradientSampleActivity"
+            android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

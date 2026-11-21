@@ -1,4 +1,4 @@
-package com.br.showcasejetpackcompose.ui.examples.graphics.mesh
+package com.br.showcasejetpackcompose.ui.examples.graphics.mesh.presentation.component
 
 /*
     Liquid Backdrops: Animated Mesh Gradients in Jetpack Compose,

@@ -1,4 +1,11 @@
 <resources>
 
     <style name="Theme.ShowcaseJetpackCompose" parent="Theme.MaterialComponents.Light" />
+    <style name="Theme.TransparentTest" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
 </resources>
