@@ -21,7 +21,6 @@ import androidx.compose.ui.graphics.MeshGradientPainter
     ao criar fundos fluídos, orgânicos ou com vários pontos em sua interface de usuário
  */
 
-
 @Composable
 fun MeshGradientSampleComponent(modifier: Modifier = Modifier) {
     val rows = 1

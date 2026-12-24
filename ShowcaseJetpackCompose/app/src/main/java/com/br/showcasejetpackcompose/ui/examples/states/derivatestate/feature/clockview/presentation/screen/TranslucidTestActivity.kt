@@ -22,8 +22,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.br.showcasejetpackcompose.ui.examples.states.derivatestate.feature.clockview.presentation.screen.ui.theme.ShowcaseJetpackComposeTheme
 import androidx.lifecycle.compose.currentStateAsState
+import com.br.showcasejetpackcompose.ui.examples.states.derivatestate.feature.clockview.presentation.screen.ui.theme.ShowcaseJetpackComposeTheme
 
 class TranslucidTestActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,7 +38,6 @@ class TranslucidTestActivity : ComponentActivity() {
         }
     }
 }
-
 
 @Composable
 fun Greeting(
@@ -75,8 +74,6 @@ fun Greeting(
             }
         }
     }
-
-
 }
 
 @Preview(showBackground = true)

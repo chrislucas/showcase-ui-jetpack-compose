@@ -28,11 +28,11 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.br.showcasejetpackcompose.ui.examples.google.snippets.ui.theme.ShowcaseJetpackComposeTheme
 import com.br.showcasejetpackcompose.ui.examples.states.derivatestate.core.ComponentLifecycleAware
 import com.br.showcasejetpackcompose.ui.examples.states.derivatestate.feature.clockview.presentation.viewmodel.ClockViewModel
-import androidx.lifecycle.compose.currentStateAsState
 
 data class UiClock(val currentHour: String)
 
@@ -111,7 +111,8 @@ fun SimpleClockComponent(
 
     val ctx = LocalContext.current
     ClockScreen(
-        modifier = modifier, uiClock = clockState,
+        modifier = modifier,
+        uiClock = clockState,
         onClick = onClickStartActivity(ctx, TranslucidTestActivity::class.java)
     )
 }
@@ -123,14 +124,14 @@ fun LifeCycleAwareClockComponent(
 ) {
     /**
      *
-    Esse aqui é só um teste, o ideal é usar o collectAsStateWithLifecycle como
-    em:
+     Esse aqui é só um teste, o ideal é usar o collectAsStateWithLifecycle como
+     em:
      * @see SimpleClockComponent
      * veja o arquivo  docs/exemplo_view_model_com_state_flow_e_share_in.md
      * Lá temos uma tabela comparativa entre collectAsStateWithLifecycle e o componente lifecycle
      * aware
 
-    ### O que acontece em cada etapa do ciclo de vida
+     ### O que acontece em cada etapa do ciclo de vida
 
      * **1. Tela abre (`onStart` -> `STARTED`):**
      * O `MeuComponenteLifecycleAware` dispara o `repeatOnLifecycle(STARTED)` e inicia o `collect` no `viewModel.clockFlow`.
@@ -192,7 +193,6 @@ fun ClockScreen(
                 Text(text = "Click")
             }
         }
-
     }
 }
 

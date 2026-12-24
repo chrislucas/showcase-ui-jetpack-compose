@@ -93,7 +93,6 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.compose.material3)
-    implementation("androidx.compose.material:material-icons-extended")
     implementation(libs.androidx.compose.material3.window.sizing)
     implementation(libs.androidx.compose.runtime.saveable)
     implementation(libs.androidx.constraintlayout)
@@ -144,7 +143,7 @@ dependencies {
     "ksp"(libs.moshi.kotlin.codegen)
 
     implementation("androidx.graphics:graphics-shapes:1.1.0")
-    implementation("androidx.compose.material3:material3-window-size-class")
+
 
     // https://github.com/mrmans0n/compose-rules
     // https://mrmans0n.github.io/compose-rules/ktlint/
@@ -153,7 +152,7 @@ dependencies {
     detektPlugins("io.gitlab.arturbosch.detekt:detekt-formatting:1.23.8")
 
 
-    testImplementation("org.robolectric:robolectric:4.13")
+    testImplementation("org.robolectric:robolectric:4.18.1")
 
     // https://developer.android.com/studio/preview/compose-screenshot-testing
     screenshotTestImplementation(libs.screenshot.validation.api)

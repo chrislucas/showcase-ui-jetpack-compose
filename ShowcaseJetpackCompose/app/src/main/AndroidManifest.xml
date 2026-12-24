@@ -154,9 +154,40 @@
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
+
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ui.examples.google.snippets.graphics.blur.uniformblur.presentation.screen.UniformBlurActivity"
+            android:exported="true"
+            android:label="@string/title_activity_uniform_blur"
+            android:theme="@style/Theme.ShowcaseJetpackCompose"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.examples.google.snippets.graphics.blur.uniformblur.presentation.screen.DirectionalMotionBlurImageActivity"
+            android:exported="true"
+            android:label="@string/title_activity_directional_motion_blur_image"
+            android:theme="@style/Theme.ShowcaseJetpackCompose"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.examples.google.snippets.graphics.blur.uniformblur.presentation.screen.ProgressiveBlurImageComponentActivity"
+            android:exported="false"
+            android:label="@string/title_activity_progressive_blur_image_component"
+            android:theme="@style/Theme.ShowcaseJetpackCompose"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

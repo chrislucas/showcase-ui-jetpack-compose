@@ -26,4 +26,9 @@
         LifecycleAwareClockComponentActivity
     </string>
     <string name="title_activity_translucid_test">TranslucidTestActivity</string>
+    <string name="title_activity_uniform_blur">UniformBlurActivity</string>
+    <string name="title_activity_directional_motion_blur_image">DirectionalMotionBlurImageActivity
+    </string>
+    <string name="sunset_image_description">image sunset</string>
+    <string name="dog_image">dog</string>
 </resources>

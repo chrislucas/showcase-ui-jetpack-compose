@@ -6,10 +6,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,7 +27,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.br.showcasejetpackcompose.ui.theme.ShowcaseJetpackComposeTheme
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MenusExample() {
     var expandedDropdown by remember { mutableStateOf(false) }
@@ -92,7 +91,7 @@ fun MenusExample() {
                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = exposedExpanded)
                 },
                 modifier = Modifier
-                    .menuAnchor(MenuAnchorType.PrimaryNotEditable, enabled = true)
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled = true)
                     .widthIn(max = 320.dp),
             )
             ExposedDropdownMenu(
@@ -119,7 +118,6 @@ fun MenusExample() {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Preview(showBackground = true, name = "Menus")
 @Composable
 private fun MenusExamplePreview() {
