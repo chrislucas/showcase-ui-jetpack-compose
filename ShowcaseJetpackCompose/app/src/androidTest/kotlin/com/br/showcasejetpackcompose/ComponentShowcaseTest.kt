@@ -2,12 +2,12 @@ package com.br.showcasejetpackcompose
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
-import com.br.showcasejetpackcompose.ui.examples.components.button.ButtonsExample
-import com.br.showcasejetpackcompose.ui.examples.components.CardsExample
-import com.br.showcasejetpackcompose.ui.examples.components.ChipsExample
-import com.br.showcasejetpackcompose.ui.examples.foundation.GridExample
-import com.br.showcasejetpackcompose.ui.examples.layouts.FlowExample
-import com.br.showcasejetpackcompose.ui.examples.layouts.ListExample
+import com.br.showcasejetpackcompose.feature.button.presentation.component.ButtonsExample
+import com.br.showcasejetpackcompose.feature.card.presentation.component.CardsExample
+import com.br.showcasejetpackcompose.feature.chip.presentation.component.ChipsExample
+import com.br.showcasejetpackcompose.feature.grid.presentation.component.GridExample
+import com.br.showcasejetpackcompose.feature.flowlayout.presentation.component.FlowExample
+import com.br.showcasejetpackcompose.feature.lists.presentation.component.ListExample
 import org.junit.Rule
 import org.junit.Test
 

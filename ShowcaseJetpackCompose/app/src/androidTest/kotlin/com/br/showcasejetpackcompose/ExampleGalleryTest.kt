@@ -3,8 +3,8 @@ package com.br.showcasejetpackcompose
 import androidx.compose.material3.Text
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
-import com.br.showcasejetpackcompose.ui.components.ExampleGallery
-import com.br.showcasejetpackcompose.ui.examples.ExampleModel
+import com.br.showcasejetpackcompose.core.ui.ExampleGallery
+import com.br.showcasejetpackcompose.core.ui.ExampleModel
 import org.junit.Rule
 import org.junit.Test
 

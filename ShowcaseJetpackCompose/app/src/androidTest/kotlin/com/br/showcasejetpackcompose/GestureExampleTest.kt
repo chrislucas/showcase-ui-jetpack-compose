@@ -2,7 +2,7 @@ package com.br.showcasejetpackcompose
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
-import com.br.showcasejetpackcompose.ui.examples.input.GestureExample
+import com.br.showcasejetpackcompose.feature.gestures.presentation.component.GestureExample
 import org.junit.Rule
 import org.junit.Test
 

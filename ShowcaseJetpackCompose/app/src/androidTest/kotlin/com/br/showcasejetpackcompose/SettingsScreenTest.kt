@@ -2,7 +2,7 @@ package com.br.showcasejetpackcompose
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
-import com.br.showcasejetpackcompose.ui.screens.SettingsScreen
+import com.br.showcasejetpackcompose.feature.settings.presentation.screen.SettingsScreen
 import io.mockk.mockk
 import io.mockk.verify
 import org.junit.Rule

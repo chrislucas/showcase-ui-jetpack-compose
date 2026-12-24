@@ -2,8 +2,8 @@ package com.br.showcasejetpackcompose
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
-import com.br.showcasejetpackcompose.data.SettingsStore
-import com.br.showcasejetpackcompose.ui.MainScreen
+import com.br.showcasejetpackcompose.core.datastore.SettingsStore
+import com.br.showcasejetpackcompose.core.navigation.MainScreen
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.flowOf

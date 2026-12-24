@@ -2,7 +2,7 @@ package com.br.showcasejetpackcompose
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
-import com.br.showcasejetpackcompose.ui.examples.layouts.AdaptiveExample
+import com.br.showcasejetpackcompose.feature.adaptive.presentation.component.AdaptiveExample
 import org.junit.Rule
 import org.junit.Test
 

@@ -29,13 +29,13 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.examples.google.snippets.GoogleSnippetsStudiesActivity"
+            android:name=".feature.labs.googlesnippets.presentation.screen.GoogleSnippetsStudiesActivity"
             android:exported="false"
             android:label="@string/title_activity_google_snippets_studies"
             android:theme="@style/Theme.ShowcaseJetpackCompose"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ui.examples.components.navigationdrawer.responsive.ResponsiveNavigationDrawerActivity"
+            android:name=".feature.navigationdrawer.presentation.screen.ResponsiveNavigationDrawerActivity"
             android:exported="true"
             android:label="@string/title_activity_responsive_navigation_drawer"
             android:theme="@style/Theme.ShowcaseJetpackCompose"
@@ -47,7 +47,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.examples.maps.maplibre.sample.SimpleMapLibreViewActivity"
+            android:name=".feature.maplibre.presentation.screen.SimpleMapLibreViewActivity"
             android:exported="true"
             android:label="@string/title_activity_sample_map_libre_view"
             android:theme="@style/Theme.ShowcaseJetpackCompose"
@@ -59,7 +59,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.examples.maps.maplibre.sample.MapLibreWithListSaverActivity"
+            android:name=".feature.maplibre.presentation.screen.MapLibreWithListSaverActivity"
             android:exported="true"
             android:label="@string/title_activity_map_libre_with_list_saver"
             android:theme="@style/Theme.ShowcaseJetpackCompose"
@@ -71,7 +71,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.examples.maps.maplibre.sample.MapLibreWithViewModelActivity"
+            android:name=".feature.maplibre.presentation.screen.MapLibreWithViewModelActivity"
             android:exported="true"
             android:label="@string/title_activity_map_libre_with_view_model"
             android:theme="@style/Theme.ShowcaseJetpackCompose"
@@ -83,7 +83,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.examples.maps.maplibre.sample.MapLibreLoadFromJsonActivity"
+            android:name=".feature.maplibre.presentation.screen.MapLibreLoadFromJsonActivity"
             android:exported="true"
             android:label="@string/title_activity_map_libre_load_from_json"
             android:theme="@style/Theme.ShowcaseJetpackCompose"
@@ -95,7 +95,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.examples.input.text.basicsecuritytextfield.ui.StateBasedStatefulBasicSecurityTextFieldActivity"
+            android:name=".feature.securetextfield.presentation.screen.StateBasedStatefulBasicSecurityTextFieldActivity"
             android:exported="true"
             android:label="@string/title_activity_state_based_stateful_basic_security_text_field"
             android:theme="@style/Theme.ShowcaseJetpackCompose"
@@ -107,7 +107,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.examples.input.text.basicsecuritytextfield.ui.StateBasedStatelessBasicSecureTextFieldActivity"
+            android:name=".feature.securetextfield.presentation.screen.StateBasedStatelessBasicSecureTextFieldActivity"
             android:exported="true"
             android:label="@string/title_activity_state_based_stateless_basic_secure_text_field"
             android:theme="@style/Theme.ShowcaseJetpackCompose"
@@ -119,7 +119,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.examples.states.derivatestate.feature.clockview.presentation.screen.SimpleClockComponentActivity"
+            android:name=".feature.labs.clockview.presentation.screen.SimpleClockComponentActivity"
             android:exported="true"
             android:label="@string/title_activity_simple_clock_component"
             android:theme="@style/Theme.ShowcaseJetpackCompose"
@@ -131,7 +131,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.examples.states.derivatestate.feature.clockview.presentation.screen.LifecycleAwareClockComponentActivity"
+            android:name=".feature.labs.clockview.presentation.screen.LifecycleAwareClockComponentActivity"
             android:exported="true"
             android:label="@string/title_activity_lifecycle_aware_clock_component"
             android:theme="@style/Theme.ShowcaseJetpackCompose"
@@ -143,13 +143,13 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.examples.states.derivatestate.feature.clockview.presentation.screen.TranslucidTestActivity"
+            android:name=".feature.labs.clockview.presentation.screen.TranslucidTestActivity"
             android:exported="false"
             android:label="@string/title_activity_translucid_test"
             android:theme="@style/Theme.TransparentTest"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ui.examples.graphics.mesh.presentation.screen.MeshGradientSampleActivity"
+            android:name=".feature.meshgradient.presentation.screen.MeshGradientSampleActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -159,7 +159,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.examples.google.snippets.graphics.blur.uniformblur.presentation.screen.UniformBlurActivity"
+            android:name=".feature.labs.googlesnippets.presentation.screen.UniformBlurActivity"
             android:exported="true"
             android:label="@string/title_activity_uniform_blur"
             android:theme="@style/Theme.ShowcaseJetpackCompose"
@@ -171,7 +171,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.examples.google.snippets.graphics.blur.uniformblur.presentation.screen.DirectionalMotionBlurImageActivity"
+            android:name=".feature.labs.googlesnippets.presentation.screen.DirectionalMotionBlurImageActivity"
             android:exported="true"
             android:label="@string/title_activity_directional_motion_blur_image"
             android:theme="@style/Theme.ShowcaseJetpackCompose"
@@ -183,7 +183,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.examples.google.snippets.graphics.blur.uniformblur.presentation.screen.ProgressiveBlurImageComponentActivity"
+            android:name=".feature.labs.googlesnippets.presentation.screen.ProgressiveBlurImageComponentActivity"
             android:exported="false"
             android:label="@string/title_activity_progressive_blur_image_component"
             android:theme="@style/Theme.ShowcaseJetpackCompose"

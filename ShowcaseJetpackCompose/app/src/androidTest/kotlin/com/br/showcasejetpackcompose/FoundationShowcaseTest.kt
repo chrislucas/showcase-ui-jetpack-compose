@@ -2,8 +2,12 @@ package com.br.showcasejetpackcompose
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
-import com.br.showcasejetpackcompose.ui.examples.foundation.*
-import com.br.showcasejetpackcompose.ui.examples.layouts.IntrinsicExample
+import com.br.showcasejetpackcompose.feature.box.presentation.component.*
+import com.br.showcasejetpackcompose.feature.column.presentation.component.*
+import com.br.showcasejetpackcompose.feature.grid.presentation.component.*
+import com.br.showcasejetpackcompose.feature.row.presentation.component.*
+import com.br.showcasejetpackcompose.feature.spacer.presentation.component.*
+import com.br.showcasejetpackcompose.feature.intrinsics.presentation.component.IntrinsicExample
 import org.junit.Rule
 import org.junit.Test
 
