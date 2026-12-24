@@ -31,4 +31,5 @@
     </string>
     <string name="sunset_image_description">image sunset</string>
     <string name="dog_image">dog</string>
+    <string name="title_activity_progressive_blur_image_component">ProgressiveBlurImageComponentActivity</string>
 </resources>
