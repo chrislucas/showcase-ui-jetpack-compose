@@ -2,7 +2,7 @@ package com.br.showcasejetpackcompose.feature.labs.googlesnippets.presentation.c
 
 import com.br.showcasejetpackcompose.core.ui.ExampleModel
 import com.br.showcasejetpackcompose.core.ui.Topic
-import com.br.showcasejetpackcompose.core.ui.TopicActivity
+import com.br.showcasejetpackcompose.core.ui.ActivityLink
 import com.br.showcasejetpackcompose.feature.labs.googlesnippets.presentation.component.DirectionalMotionBlurImageComponent
 import com.br.showcasejetpackcompose.feature.labs.googlesnippets.presentation.component.HorizontalProgressiveBlurImageComponent
 import com.br.showcasejetpackcompose.feature.labs.googlesnippets.presentation.component.RectangleImagemComponent
@@ -78,10 +78,10 @@ val googleSnippetsTopic = Topic(
         ),
     ),
     activities = listOf(
-        TopicActivity(title = "Directional Motion Blur Image", activity = DirectionalMotionBlurImageActivity::class),
-        TopicActivity(title = "Google Snippets Studies", activity = GoogleSnippetsStudiesActivity::class),
-        TopicActivity(title = "Progressive Blur Image", activity = ProgressiveBlurImageComponentActivity::class),
-        TopicActivity(title = "Uniform Blur", activity = UniformBlurActivity::class),
+        ActivityLink(title = "Directional Motion Blur Image", activity = DirectionalMotionBlurImageActivity::class),
+        ActivityLink(title = "Google Snippets Studies", activity = GoogleSnippetsStudiesActivity::class),
+        ActivityLink(title = "Progressive Blur Image", activity = ProgressiveBlurImageComponentActivity::class),
+        ActivityLink(title = "Uniform Blur", activity = UniformBlurActivity::class),
     ),
     notes = listOf("PolygonShapesAndMorphing.kt", "ProgressiveBlur.kt"),
 )

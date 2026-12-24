@@ -18,6 +18,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import com.br.showcasejetpackcompose.feature.securetextfield.presentation.viewmodel.BasicSecureTextFieldViewModel
 
 /**
  * Teste instrumentado (androidTest) do [StateBasedStatelessBasicSecureTextFieldRoute].

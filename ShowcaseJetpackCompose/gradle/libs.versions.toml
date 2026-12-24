@@ -51,8 +51,10 @@ appcompat = "1.8.0"
 activityKtx = "1.13.0"
 constraintlayout = "2.2.2"
 
+konsist = "0.18.1"
 
 [libraries]
+konsist = { module = "com.lemonappdev:konsist", version.ref = "konsist" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

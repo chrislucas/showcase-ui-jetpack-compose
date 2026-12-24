@@ -22,11 +22,11 @@ data class Topic(
     val id: String,
     val title: String,
     val examples: List<ExampleModel> = emptyList(),
-    val activities: List<TopicActivity> = emptyList(),
+    val activities: List<ActivityLink> = emptyList(),
     val notes: List<String> = emptyList(),
 )
 
-data class TopicActivity(
+data class ActivityLink(
     val title: String,
     val activity: KClass<out Activity>,
 )

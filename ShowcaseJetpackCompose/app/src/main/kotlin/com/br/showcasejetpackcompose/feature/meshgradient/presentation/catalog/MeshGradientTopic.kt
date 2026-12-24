@@ -2,7 +2,7 @@ package com.br.showcasejetpackcompose.feature.meshgradient.presentation.catalog
 
 import com.br.showcasejetpackcompose.core.ui.ExampleModel
 import com.br.showcasejetpackcompose.core.ui.Topic
-import com.br.showcasejetpackcompose.core.ui.TopicActivity
+import com.br.showcasejetpackcompose.core.ui.ActivityLink
 import com.br.showcasejetpackcompose.feature.meshgradient.presentation.component.MeshGradientSampleComponent
 import com.br.showcasejetpackcompose.feature.meshgradient.presentation.screen.MeshGradientSampleActivity
 
@@ -19,7 +19,7 @@ val meshGradientTopic = Topic(
         ),
     ),
     activities = listOf(
-        TopicActivity(title = "Mesh Gradient", activity = MeshGradientSampleActivity::class),
+        ActivityLink(title = "Mesh Gradient", activity = MeshGradientSampleActivity::class),
     ),
     notes = listOf("AnimatedAuroraMeshBackground.kt"),
 )

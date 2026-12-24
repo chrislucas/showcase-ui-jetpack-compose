@@ -1,4 +1,4 @@
-package com.br.showcasejetpackcompose.feature.fabmenu.presentation.component
+package com.br.showcasejetpackcompose.core.ui
 
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import org.junit.Rule
@@ -6,6 +6,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import com.br.showcasejetpackcompose.core.ui.FabMenuItem
+import com.br.showcasejetpackcompose.core.ui.FabMenuItemComponent
 
 /**
  * Teste unitário (JVM) do [FabMenuItemComponent] rodando com Robolectric.

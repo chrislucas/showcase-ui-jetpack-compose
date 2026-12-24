@@ -16,8 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.br.showcasejetpackcompose.feature.fabmenu.presentation.component.ExpandableFabMenu
-import com.br.showcasejetpackcompose.feature.fabmenu.presentation.component.FabMenuItem
+import com.br.showcasejetpackcompose.core.ui.ExpandableFabMenu
+import com.br.showcasejetpackcompose.core.ui.FabMenuItem
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng

@@ -2,7 +2,7 @@ package com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.cata
 
 import com.br.showcasejetpackcompose.core.ui.ExampleModel
 import com.br.showcasejetpackcompose.core.ui.Topic
-import com.br.showcasejetpackcompose.core.ui.TopicActivity
+import com.br.showcasejetpackcompose.core.ui.ActivityLink
 import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.ModalNavigationDrawerSlotPreview
 import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.ModalDrawerSlotGroupNavNavigationDrawerPreview
 import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.ModalDrawerDemoComponentPreview
@@ -82,7 +82,7 @@ val navigationDrawerTopic = Topic(
         ),
     ),
     activities = listOf(
-        TopicActivity(title = "Responsive Navigation Drawer", activity = ResponsiveNavigationDrawerActivity::class),
+        ActivityLink(title = "Responsive Navigation Drawer", activity = ResponsiveNavigationDrawerActivity::class),
     ),
     notes = listOf("DynamicScreenNavigation.kt", "MediumCaseNavigationDrawer.kt", "NavDrawerWithNavHost.kt", "NavDrawerWithNavigationApi.kt", "NavigationDrawerExample.kt"),
 )

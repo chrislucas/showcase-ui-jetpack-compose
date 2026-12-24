@@ -51,6 +51,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.br.showcasejetpackcompose.core.ui.FabMenuItem
+import com.br.showcasejetpackcompose.core.ui.ExpandableFabMenu
 
 /*
     Criar um menu flutuante de float buttons com efeito de expandir e retrair
@@ -58,12 +60,6 @@ import androidx.compose.ui.unit.dp
 
     https://gemini.google.com/app/19d605338e7f5461
  */
-
-data class FabMenuItem(
-    val icon: ImageVector,
-    val label: String,
-    val onClick: () -> Unit
-)
 
 fun Context.showToastMessage(message: String) = Toast.makeText(
     this,
@@ -177,101 +173,6 @@ private fun BoxOverlay(isVisible: Boolean, onClick: () -> Unit) {
                     onClick()
                 }
         )
-    }
-}
-
-@Composable
-fun ExpandableFabMenu(
-    expanded: Boolean,
-    onExpandedChange: (Boolean) -> Unit,
-    items: List<FabMenuItem>,
-    modifier: Modifier = Modifier
-) {
-    val animationRotation by animateFloatAsState(
-        targetValue = if (expanded) 45f else 0f,
-        animationSpec = tween(durationMillis = 250),
-        label = "FabRotation"
-    )
-
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.End,
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        val fadeInAnimationSpec = fadeIn(tween(durationMillis = 200)) +
-            expandVertically(expandFrom = Alignment.Bottom) + scaleIn()
-
-        val fadeOutAnimationSpec = fadeOut(tween(durationMillis = 200)) +
-            shrinkVertically(shrinkTowards = Alignment.Bottom) + scaleOut()
-
-        AnimatedVisibility(
-            visible = expanded,
-            enter = fadeInAnimationSpec,
-            exit = fadeOutAnimationSpec
-        ) {
-            Column(
-                horizontalAlignment = Alignment.End,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.padding(bottom = 4.dp)
-            ) {
-                items.forEach { item ->
-                    FabMenuItemComponent(item) {
-                        item.onClick()
-                    }
-                }
-            }
-        }
-
-        // Botão flutuante principal
-        FloatingActionButton(
-            onClick = { onExpandedChange(!expanded) },
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary
-        ) {
-            Icon(
-                imageVector = Icons.Default.Add,
-                contentDescription = if (expanded) "Close Menu" else "Open Menu",
-                modifier = Modifier.rotate(animationRotation)
-            )
-        }
-    }
-}
-
-@Composable
-fun FabMenuItemComponent(
-    item: FabMenuItem,
-    onItemClick: () -> Unit
-) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.testTag("FabMenuItemComponent_${item.label}")
-    ) {
-        // Rótulo ao lado do mini botao
-        Surface(
-            shape = RoundedCornerShape(8.dp)
-        ) {
-            Text(
-                text = item.label,
-                style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier.padding(
-                    horizontal = 8.dp,
-                    vertical = 4.dp
-                )
-            )
-        }
-        // mini fab
-        SmallFloatingActionButton(
-            onClick = onItemClick,
-            containerColor = MaterialTheme.colorScheme.secondary,
-            contentColor = MaterialTheme.colorScheme.onSecondary,
-            modifier = Modifier.testTag("SmallFloatingActionButton_${item.label}")
-        ) {
-            Icon(
-                imageVector = item.icon,
-                contentDescription = item.label
-            )
-        }
     }
 }
 

@@ -5,6 +5,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import com.br.showcasejetpackcompose.core.ui.ExpandableFabMenu
 
 /**
  * Teste instrumentado (androidTest) do [StatefulExpandableFabMenuScreen].

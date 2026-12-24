@@ -24,14 +24,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.br.showcasejetpackcompose.feature.rememberserializable.presentation.component.AgeComponent
-import com.br.showcasejetpackcompose.feature.rememberserializable.presentation.component.NameComponent
+import com.br.showcasejetpackcompose.core.ui.sample.AgeComponent
+import com.br.showcasejetpackcompose.core.ui.sample.NameComponent
 import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
+import com.br.showcasejetpackcompose.feature.rememberserializable.presentation.viewmodel.ProfileViewModel
 
 data class ProfileUiState(
     val name: String = "",
@@ -51,37 +52,6 @@ data class ProfileTextFieldState(
     // qualquer Composable que ler nameText ou ageValue se re-desenhará automaticamente quando o texto mudar.
     val nameText: String get() = name.text.toString()
     val ageValue: Int get() = age.text.toString().toIntOrNull() ?: 0
-}
-
-class ProfileViewModel : ViewModel() {
-    /*
-        Jeito redundante, mantendo duas data class para gerenciar
-        o estado da UI.
-
-        Fiz dessa forma só como laboratório para testar o snapshotFlow
-     */
-
-    private val _profileTextFieldState = MutableStateFlow(ProfileTextFieldState())
-
-    val profileTextFieldState: StateFlow<ProfileTextFieldState> =
-        _profileTextFieldState.asStateFlow()
-
-    // snapshotFlow: Converte leituras de estado do Compose (como o estado interno do TextFieldState)
-    // em um Flow reativo do Kotlin. Sempre que name.text ou age.text mudam, o snapshotFlow
-    // re-executa o bloco e emite um novo objeto ProfileUiState.
-    //
-    // stateIn: Converte o Flow frio do snapshotFlow em um StateFlow quente retido no escopo do ViewModel (viewModelScope).
-    //
-    // SharingStarted.WhileSubscribed(5000): Inicia a coleta do Flow enquanto houver ao menos um assinante (a UI).
-    // O tempo limite de 5000ms (5 segundos) garante que se a UI for temporariamente destruída
-    // (ex: durante uma rotação de tela), o Flow upstream não seja cancelado desnecessariamente imediatamente.
-    val profileUiState: StateFlow<ProfileUiState> = snapshotFlow {
-        ProfileUiState(_profileTextFieldState.value)
-    }.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5000),
-        initialValue = ProfileUiState(_profileTextFieldState.value)
-    )
 }
 
 @Composable

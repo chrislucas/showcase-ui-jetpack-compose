@@ -20,6 +20,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import com.br.showcasejetpackcompose.feature.securetextfield.presentation.viewmodel.BasicSecureTextFieldViewModel
 
 /**
  * Teste unitário (JVM) do [StateBasedStatelessBasicSecureTextFieldRoute] rodando com Robolectric.

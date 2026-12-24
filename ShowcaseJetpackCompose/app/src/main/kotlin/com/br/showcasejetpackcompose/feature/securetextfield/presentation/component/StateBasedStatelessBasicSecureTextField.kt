@@ -33,6 +33,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import com.br.showcasejetpackcompose.feature.securetextfield.presentation.viewmodel.BasicSecureTextFieldViewModel
 
 /**
  * Estado de UI imutável do campo seguro. [textObfuscationMode] é derivado de
@@ -58,44 +59,6 @@ data class BasicSecureTextFieldUiState(
       parâmetro e devolve eventos por callbacks. Isso facilita preview e testes.
     - [StateBasedStatelessBasicSecureTextFieldRoute] liga o ViewModel ao composable stateless.
  */
-
-class BasicSecureTextFieldViewModel(
-    savedStateHandle: SavedStateHandle
-) : ViewModel() {
-
-    // Apenas o TextFieldState (texto/seleção) é salvo no SavedStateHandle, via
-    // TextFieldState.Saver. isPasswordVisible NÃO é persistido de propósito: após a morte do
-    // processo a senha sempre volta oculta.
-    @OptIn(SavedStateHandleSaveableApi::class)
-    private val textFieldState: TextFieldState = savedStateHandle.saveable(
-        key = "secure_text_field_state",
-        saver = TextFieldState.Saver,
-    ) {
-        TextFieldState()
-    }
-
-    private val _basicSecureTextFieldUiState = MutableStateFlow(
-        BasicSecureTextFieldUiState(textFieldState = textFieldState)
-    )
-    val basicSecureTextFieldUiState: StateFlow<BasicSecureTextFieldUiState> =
-        _basicSecureTextFieldUiState.asStateFlow()
-
-    fun togglePasswordVisibility() {
-        _basicSecureTextFieldUiState.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
-    }
-
-    fun clearText() {
-        textFieldState.edit { replace(0, length, "") }
-    }
-
-    companion object {
-        val FACTORY: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                BasicSecureTextFieldViewModel(createSavedStateHandle())
-            }
-        }
-    }
-}
 
 /**
  * Ponto de entrada: obtém o estado do ViewModel e delega a UI ao composable stateless.

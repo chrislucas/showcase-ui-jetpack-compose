@@ -155,6 +155,8 @@ dependencies {
 
 
     testImplementation("org.robolectric:robolectric:4.18.1")
+    // Regras de arquitetura (ARQUITETURA.md): app/src/test/kotlin/.../architecture
+    testImplementation(libs.konsist)
 
     // https://developer.android.com/studio/preview/compose-screenshot-testing
     screenshotTestImplementation(libs.screenshot.validation.api)

@@ -11,15 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
-
-// Filtro customizado reutilizável para aceitar apenas números
-val InputTransformation.Companion.onlyDigits: InputTransformation
-    get() = InputTransformation {
-        // Se o novo texto proposto não for composto apenas por dígitos, rejeita a mudança
-        if (!asCharSequence().all { it.isDigit() }) {
-            revertAllChanges()
-        }
-    }
+import com.br.showcasejetpackcompose.core.common.onlyDigits
 
 @Composable
 fun InputTransformationOnlyNumberMaxLength() {

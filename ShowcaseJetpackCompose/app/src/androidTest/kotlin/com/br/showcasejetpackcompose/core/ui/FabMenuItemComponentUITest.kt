@@ -1,4 +1,4 @@
-package com.br.showcasejetpackcompose.feature.fabmenu.presentation.component
+package com.br.showcasejetpackcompose.core.ui
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -11,6 +11,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import com.br.showcasejetpackcompose.core.ui.FabMenuItem
+import com.br.showcasejetpackcompose.core.ui.FabMenuItemComponent
 
 /**
  * Teste instrumentado (androidTest) do [FabMenuItemComponent].

@@ -2,7 +2,7 @@ package com.br.showcasejetpackcompose.feature.securetextfield.presentation.catal
 
 import com.br.showcasejetpackcompose.core.ui.ExampleModel
 import com.br.showcasejetpackcompose.core.ui.Topic
-import com.br.showcasejetpackcompose.core.ui.TopicActivity
+import com.br.showcasejetpackcompose.core.ui.ActivityLink
 import com.br.showcasejetpackcompose.feature.securetextfield.presentation.component.StateBasedStatefulBasicSecurityTextField
 import com.br.showcasejetpackcompose.feature.securetextfield.presentation.component.StateBasedStatelessBasicSecureTextFieldRoute
 import com.br.showcasejetpackcompose.feature.securetextfield.presentation.screen.StateBasedStatefulBasicSecurityTextFieldActivity
@@ -27,7 +27,7 @@ val secureTextFieldTopic = Topic(
         ),
     ),
     activities = listOf(
-        TopicActivity(title = "State Based Stateful Basic Security Text Field", activity = StateBasedStatefulBasicSecurityTextFieldActivity::class),
-        TopicActivity(title = "State Based Stateless Basic Secure Text Field", activity = StateBasedStatelessBasicSecureTextFieldActivity::class),
+        ActivityLink(title = "State Based Stateful Basic Security Text Field", activity = StateBasedStatefulBasicSecurityTextFieldActivity::class),
+        ActivityLink(title = "State Based Stateless Basic Secure Text Field", activity = StateBasedStatelessBasicSecureTextFieldActivity::class),
     ),
 )

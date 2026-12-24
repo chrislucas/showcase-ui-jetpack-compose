@@ -2,7 +2,7 @@ package com.br.showcasejetpackcompose.feature.maplibre.presentation.catalog
 
 import com.br.showcasejetpackcompose.core.ui.ExampleModel
 import com.br.showcasejetpackcompose.core.ui.Topic
-import com.br.showcasejetpackcompose.core.ui.TopicActivity
+import com.br.showcasejetpackcompose.core.ui.ActivityLink
 import com.br.showcasejetpackcompose.feature.maplibre.presentation.screen.MapLibreLoadFromJsonActivity
 import com.br.showcasejetpackcompose.feature.maplibre.presentation.screen.MapLibreWithListSaverActivity
 import com.br.showcasejetpackcompose.feature.maplibre.presentation.screen.MapLibreWithViewModelActivity
@@ -22,9 +22,9 @@ val mapLibreTopic = Topic(
         ),
     ),
     activities = listOf(
-        TopicActivity(title = "Map Libre Load From Json", activity = MapLibreLoadFromJsonActivity::class),
-        TopicActivity(title = "Map Libre With List Saver", activity = MapLibreWithListSaverActivity::class),
-        TopicActivity(title = "Map Libre With View Model", activity = MapLibreWithViewModelActivity::class),
-        TopicActivity(title = "Simple Map Libre View", activity = SimpleMapLibreViewActivity::class),
+        ActivityLink(title = "Map Libre Load From Json", activity = MapLibreLoadFromJsonActivity::class),
+        ActivityLink(title = "Map Libre With List Saver", activity = MapLibreWithListSaverActivity::class),
+        ActivityLink(title = "Map Libre With View Model", activity = MapLibreWithViewModelActivity::class),
+        ActivityLink(title = "Simple Map Libre View", activity = SimpleMapLibreViewActivity::class),
     ),
 )

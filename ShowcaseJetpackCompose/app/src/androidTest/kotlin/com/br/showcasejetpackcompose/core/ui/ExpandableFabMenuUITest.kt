@@ -1,10 +1,12 @@
-package com.br.showcasejetpackcompose.feature.fabmenu.presentation.component
+package com.br.showcasejetpackcompose.core.ui
 
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import com.br.showcasejetpackcompose.core.ui.ExpandableFabMenu
+import com.br.showcasejetpackcompose.core.ui.FabMenuItemComponent
 
 /**
  * Teste instrumentado (androidTest) do [ExpandableFabMenu].

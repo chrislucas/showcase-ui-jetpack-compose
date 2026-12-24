@@ -32,8 +32,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.br.showcasejetpackcompose.R
-import com.br.showcasejetpackcompose.feature.fabmenu.presentation.component.ExpandableFabMenu
-import com.br.showcasejetpackcompose.feature.fabmenu.presentation.component.FabMenuItem
+import com.br.showcasejetpackcompose.core.ui.ExpandableFabMenu
+import com.br.showcasejetpackcompose.core.ui.FabMenuItem
 import com.br.showcasejetpackcompose.feature.maplibre.presentation.screen.MapCameraState
 import com.br.showcasejetpackcompose.feature.maplibre.presentation.screen.MapCameraStateSaver
 import com.br.showcasejetpackcompose.feature.maplibre.data.local.TestStyles

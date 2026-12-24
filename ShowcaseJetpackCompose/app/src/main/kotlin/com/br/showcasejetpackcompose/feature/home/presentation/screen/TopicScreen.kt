@@ -20,14 +20,14 @@ import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeThe
 import com.br.showcasejetpackcompose.core.ui.ExampleGallery
 import com.br.showcasejetpackcompose.core.ui.ExampleModel
 import com.br.showcasejetpackcompose.core.ui.Topic
-import com.br.showcasejetpackcompose.core.ui.TopicActivity
+import com.br.showcasejetpackcompose.core.ui.ActivityLink
 
 /** Um tópico: atalhos para as Activities dele e a galeria dos exemplos em Compose. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TopicScreen(
     topic: Topic,
-    onActivityClick: (TopicActivity) -> Unit,
+    onActivityClick: (ActivityLink) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxSize()) {

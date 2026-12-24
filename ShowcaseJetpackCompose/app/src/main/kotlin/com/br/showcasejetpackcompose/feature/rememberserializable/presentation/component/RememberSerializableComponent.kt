@@ -29,6 +29,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
 import kotlinx.serialization.Serializable
+import com.br.showcasejetpackcompose.core.ui.sample.UserProfile
+import com.br.showcasejetpackcompose.core.ui.sample.NameComponent
+import com.br.showcasejetpackcompose.core.ui.sample.AgeComponent
 
 /*
     https://composables.com/jetpack-compose/androidx.compose.runtime/runtime-saveable/composable-functions/rememberSerializable/api
@@ -43,12 +46,6 @@ import kotlinx.serialization.Serializable
     Eles não poderiam ser usados para armazenar um modelo complexo serializavel ?
 
  */
-
-@Serializable
-data class UserProfile(
-    val name: String,
-    val age: Int?,
-)
 
 @Composable
 fun RememberSerializableProfileScreen() {
@@ -112,31 +109,6 @@ fun RememberSerializableProfileScreen() {
             AgeComponent(age = profile.age?.toString() ?: "")
         }
     }
-}
-
-@Composable
-fun NameComponent(name: String) {
-    Text(
-        text = "Name: ${name.takeIf { it.isNotBlank() } ?: "..."}",
-        modifier = Modifier.padding(top = 16.dp),
-        style = TextStyle(
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
-            lineBreak = LineBreak.Simple
-        ),
-    )
-}
-
-@Composable
-fun AgeComponent(age: String) {
-    Text(
-        text = "Age: ${age.takeIf { it.isNotBlank() } ?: "..."}",
-        modifier = Modifier.padding(top = 16.dp),
-        style = TextStyle(
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold
-        )
-    )
 }
 
 @Preview(showBackground = true)
