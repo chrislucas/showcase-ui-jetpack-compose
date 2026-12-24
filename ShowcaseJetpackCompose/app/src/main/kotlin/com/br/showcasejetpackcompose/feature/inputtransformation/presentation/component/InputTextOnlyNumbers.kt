@@ -7,7 +7,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -25,14 +25,16 @@ import com.br.showcasejetpackcompose.core.ui.preview.UiModePreview
 
 @Composable
 fun InputTextOnlyNumbers(content: String) {
-    var number by remember { mutableStateOf(1.toBigInteger()) }
+    // O estado é o texto digitado, não o número: campo vazio e zeros à esquerda são válidos
+    // enquanto se digita. Quem precisar do valor usa text.toBigIntegerOrNull().
+    var text by rememberSaveable(content) { mutableStateOf(content) }
 
     BoxSlotComponent(modifier = Modifier.fillMaxSize()) {
         OutlinedTextField(
-            value = content,
-            onValueChange = { newNumber ->
-                if (newNumber.all { it.isDigit() }) {
-                    number = newNumber.toBigInteger()
+            value = text,
+            onValueChange = { newText ->
+                if (newText.all { it.isDigit() }) {
+                    text = newText
                 }
             },
             label = {

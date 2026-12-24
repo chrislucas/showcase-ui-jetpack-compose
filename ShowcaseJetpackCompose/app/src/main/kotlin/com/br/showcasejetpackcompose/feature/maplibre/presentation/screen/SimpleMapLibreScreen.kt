@@ -7,6 +7,7 @@ import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -55,18 +56,22 @@ fun SimpleMapLibreScreen(
         }
     }
 
-    mapView.getMapAsync { map ->
-        mapLibreMap = map
-        map.cameraPosition = CameraPosition.Builder()
-            .target(LatLng(-23.5053423, -46.3602821))
-            .zoom(4.0)
-            .build()
+    // Num efeito, e não no corpo: com o mapa pronto, getMapAsync chama o callback na hora, e cada
+    // recomposição reposicionaria a câmera e recarregaria o estilo.
+    LaunchedEffect(mapView) {
+        mapView.getMapAsync { map ->
+            mapLibreMap = map
+            map.cameraPosition = CameraPosition.Builder()
+                .target(LatLng(-23.5053423, -46.3602821))
+                .zoom(4.0)
+                .build()
 
-        map.setStyle(
-            Style.Builder().fromUri("https://demotiles.maplibre.org/style.json")
-        ) { style ->
-            // O mapa está carregado e pronto!
-            // Aqui você pode adicionar marcadores, linhas ou mover a câmera.
+            map.setStyle(
+                Style.Builder().fromUri("https://demotiles.maplibre.org/style.json")
+            ) { style ->
+                // O mapa está carregado e pronto!
+                // Aqui você pode adicionar marcadores, linhas ou mover a câmera.
+            }
         }
     }
 

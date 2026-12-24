@@ -7,6 +7,9 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import com.android.tools.screenshot.PreviewTest
 import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
 
+private const val PHONE_US = "5559993333"
+private const val MASK_US = "(###) ###-####"
+
 class PhoneScreenScreenshotTest {
 
     @PreviewTest
@@ -25,7 +28,7 @@ class PhoneScreenScreenshotTest {
     @Composable
     fun PhoneScreenLargeFontPreview() {
         ShowcaseJetpackComposeTheme {
-            PhoneScreen()
+            PhoneScreen(initialValue = PHONE_US, mask = MASK_US)
         }
     }
 
@@ -34,7 +37,7 @@ class PhoneScreenScreenshotTest {
     @Composable
     fun PhoneScreenDarkModePreview() {
         ShowcaseJetpackComposeTheme {
-            PhoneScreen()
+            PhoneScreen(initialValue = PHONE_US, mask = MASK_US)
         }
     }
 
@@ -43,7 +46,7 @@ class PhoneScreenScreenshotTest {
     @Composable
     fun PhoneScreenExpandedPreview() {
         ShowcaseJetpackComposeTheme {
-            PhoneScreen()
+            PhoneScreen(initialValue = PHONE_US, mask = MASK_US)
         }
     }
 }

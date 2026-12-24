@@ -1,5 +1,6 @@
 package com.br.showcasejetpackcompose.feature.maplibre.data.local
 
+import com.br.showcasejetpackcompose.BuildConfig
 import org.maplibre.android.maps.Style
 
 object TestStyles {
@@ -11,8 +12,9 @@ object TestStyles {
 
     const val OPEN_FREE_MAP_BRIGHT = "https://tiles.openfreemap.org/styles/bright"
 
+    // A chave vem de protomaps.key no local.properties (fora do Git); sem ela, esses estilos não carregam.
     private fun protoMaps(style: String): String {
-        return "https://api.protomaps.com/styles/v2/$style.json?key=e761cc7daedf832a"
+        return "https://api.protomaps.com/styles/v2/$style.json?key=${BuildConfig.PROTOMAPS_KEY}"
     }
     val PROTO_MAPS_LIGHT = protoMaps("light")
 

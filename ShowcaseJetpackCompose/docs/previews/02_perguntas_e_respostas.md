@@ -18,7 +18,7 @@
 | 8 | Como tornar visível em preview uma tela que usa `ViewModel`? | Sênior | `ProfileScreen`, `FormScreen` |
 | 9 | Quando `LocalInspectionMode` é aceitável em código de produção? | Staff | `ShowcaseJetpackComposeTheme` |
 | 10 | Como funciona o Compose Preview Screenshot Testing? | Sênior | `ButtonsExampleTest` |
-| 11 | O teste de screenshot deste projeto não compila. O que isso ensina? | Staff | `PhoneScreenScreenshotTest` |
+| 11 | O teste de screenshot deste projeto ficou sem compilar. O que isso ensina? | Staff | `PhoneScreenScreenshotTest` |
 | 12 | Como manter imagens de referência confiáveis e determinísticas? | Staff | `ButtonsExampleTest` |
 | 13 | Preview screenshot, Paparazzi, Roborazzi ou teste instrumentado? E a migração do plugin? | Staff | `PhoneScreenScreenshotTest` |
 | 14 | Como usar preview como contrato de design system? | Staff | `ButtonsExample` |
@@ -229,7 +229,7 @@ class PhonePreviewParameterProvider : PreviewParameterProvider<PhonePreviewParam
 - `ProfileScreen` faz a separação: uma sobrecarga recebe o `ViewModel`, a outra recebe `ProfileTextFieldState` e `ProfileUiState`. O preview "Stateless" monta "John Doe, 25" direto.
 - `FormScreen` não faz: `@Preview` está na própria função que tem `viewModel: FormViewModel = viewModel()`. O `FormViewModel` tem construtor vazio, o que esconde o problema; no dia em que receber um repositório, o preview não terá como construí-lo.
 
-O custo aparece antes disso. Só é possível ver **um** estado do formulário, o inicial. Por isso passou despercebido um defeito real: `isError = viewModel.isValidName` está invertido. O campo fica vermelho quando o nome é **válido**, enquanto o texto "Nome inválido" segue a condição correta. Com a tela sem `ViewModel`, dois previews lado a lado mostrariam isso:
+O custo aparece antes disso. Só é possível ver **um** estado do formulário, o inicial. Por isso passou despercebido um defeito real, já corrigido: `isError = viewModel.isValidName`, invertido. O campo ficava vermelho quando o nome era **válido**, enquanto o texto "Nome inválido" seguia a condição correta. Com a tela sem `ViewModel`, dois previews lado a lado teriam mostrado isso:
 
 ```kotlin
 @Composable
@@ -317,13 +317,15 @@ O limite de diferença é ajustável em `testOptions { screenshotTests { imageDi
 
 ---
 
-### 11. [Staff] O teste de screenshot deste projeto não compila. O que isso ensina e o que você faria?
+### 11. [Staff] O teste de screenshot deste projeto ficou sem compilar. O que isso ensina e o que você faria?
 
-**Resposta curta:** ensina que **teste que ninguém roda no CI apodrece**. `compileDebugScreenshotTestKotlin` falha porque `PhoneScreenScreenshotTest.kt` chama `PhoneScreen()` sem `initialValue` e `mask`, que hoje são obrigatórios. Eu corrigiria a compilação, revisaria as imagens com olhos humanos e, no mesmo PR, colocaria a tarefa no CI. Sem o terceiro passo, o problema volta.
+**Resposta curta:** ensina que **teste que ninguém roda no CI apodrece**. `compileDebugScreenshotTestKotlin` falhava porque `PhoneScreenScreenshotTest.kt` chamava `PhoneScreen()` sem `initialValue` e `mask`, que tinham virado obrigatórios. A compilação já foi corrigida; o CI ainda não existe. O caminho completo: eu corrigiria a compilação, revisaria as imagens com olhos humanos e, no mesmo PR, colocaria a tarefa no CI. Sem o terceiro passo, o problema volta.
 
 **Explicação aprofundada:** a falha já existia antes da reorganização do projeto. O mecanismo é comum: `screenshotTest` é um source set separado. Compilar o app ou rodar os testes unitários não o compila. Quem mudou a assinatura de `PhoneScreen` viu tudo verde. O repositório não tem workflow de CI versionado que rode essa tarefa.
 
-As imagens contam o resto da história. As três referências dos testes quebrados (fonte grande, escuro, expandido) mostram `(555) 999-3333`, um valor que não está em lugar nenhum do código atual; foram geradas com uma versão anterior da tela. E como há **um** arquivo quebrado, `ButtonsExampleTest` também não roda: a compilação é do conjunto inteiro.
+As imagens contam o resto da história. As três referências dos testes quebrados (fonte grande, escuro, expandido) mostram `(555) 999-3333`, um valor que tinha sumido do código; foram geradas com uma versão anterior da tela, e a correção devolveu esse valor aos testes. E como havia **um** arquivo quebrado, `ButtonsExampleTest` também não rodava: a compilação é do conjunto inteiro.
+
+Mais uma armadilha: o nome da imagem de um preview com `@PreviewParameter` inclui um hash do nome completo do provider. Mover a classe de pacote faz a validação falhar com "Reference image file does not exist", mesmo sem mudar um pixel; o certo é renomear a referência, não regravá-la.
 
 Plano, em ordem:
 
@@ -443,7 +445,7 @@ O que esse contrato **não** cobre: semântica, tamanho da área de toque, ordem
 
 ### 15. [Staff] Code review: o que está errado neste teste de screenshot?
 
-Trecho reduzido de [`PhoneScreenScreenshotTest.kt`](../../app/src/screenshotTest/kotlin/com/br/showcasejetpackcompose/feature/outputtransformation/presentation/component/PhoneScreenScreenshotTest.kt), com a tela testada, de [`PhoneScreen.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/outputtransformation/presentation/component/PhoneScreen.kt):
+Trecho reduzido da versão anterior de [`PhoneScreenScreenshotTest.kt`](../../app/src/screenshotTest/kotlin/com/br/showcasejetpackcompose/feature/outputtransformation/presentation/component/PhoneScreenScreenshotTest.kt), com a tela testada, de [`PhoneScreen.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/outputtransformation/presentation/component/PhoneScreen.kt):
 
 ```kotlin
 @Composable

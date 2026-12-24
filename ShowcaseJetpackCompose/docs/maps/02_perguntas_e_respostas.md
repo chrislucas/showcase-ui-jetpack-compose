@@ -136,7 +136,7 @@ private class MapLifecycleDriver(
 
 **Resposta curta:** ele é chamado quando o mapa fica pronto, ou **na hora** se já estiver pronto. No corpo do composable, cada recomposição pede o mapa de novo e reexecuta o callback: a câmera volta para a posição inicial e o estilo é recarregado. Registro de callback é efeito colateral e pertence a um efeito.
 
-**Explicação aprofundada:** em `SimpleMapLibreScreen.kt`, a chamada está solta no corpo:
+**Explicação aprofundada:** na primeira versão de `SimpleMapLibreScreen.kt`, a chamada ficava solta no corpo (hoje está num `LaunchedEffect(mapView)`):
 
 ```kotlin
 mapView.getMapAsync { map ->
@@ -568,7 +568,7 @@ Para isolar: um módulo `:core:map` com um composable `AppMap(camera, markers, o
 Não prometa troca transparente de fornecedor. Estilos, camadas, agrupamento de marcadores e mapas offline são diferentes entre SDKs. Uma interface que tenta cobrir tudo vira o mínimo denominador comum. Cubra o que as telas usam hoje.
 
 **Follow-ups prováveis:**
-- *Onde fica a chave do provedor?* → `TestStyles.kt` traz uma chave do Protomaps escrita no código. Qualquer chave no APK pode ser extraída, então a proteção real é restringi-la no provedor (por app, com cota) ou passar por um servidor próprio. Tirá-la do repositório ainda ajuda na troca e na separação por ambiente.
+- *Onde fica a chave do provedor?* → `TestStyles.kt` já teve uma chave do Protomaps escrita no código; hoje ela vem de `protomaps.key` no `local.properties`, via `BuildConfig`. A antiga continua no histórico do Git, então precisa ser trocada no provedor. Qualquer chave no APK pode ser extraída, então a proteção real é restringi-la no provedor (por app, com cota) ou passar por um servidor próprio. Tirá-la do repositório ajuda na troca e na separação por ambiente.
 - *Como fazer a migração de quatro telas copiadas?* → criar o componente, migrar uma tela de baixo risco, comparar falhas e tempo de carga e só então migrar o resto e ligar a regra de arquitetura.
 
 **O que diferencia uma resposta staff:** decidir com medição, conhecer as restrições reais do SDK antes de propor "mover para background" e limitar a abstração ao que paga o próprio custo.
@@ -579,7 +579,7 @@ Não prometa troca transparente de fornecedor. Estilos, camadas, agrupamento de 
 
 ### 18. [Staff] Code review: o que está errado nesta tela de mapa?
 
-Trecho reduzido que junta problemas de [`SimpleMapLibreScreen.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/maplibre/presentation/screen/SimpleMapLibreScreen.kt) e [`MapLibreFromJsonScreen.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/maplibre/presentation/screen/MapLibreFromJsonScreen.kt):
+Trecho reduzido que junta problemas de versões atuais e anteriores de [`SimpleMapLibreScreen.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/maplibre/presentation/screen/SimpleMapLibreScreen.kt) e [`MapLibreFromJsonScreen.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/maplibre/presentation/screen/MapLibreFromJsonScreen.kt):
 
 ```kotlin
 @Composable
@@ -624,7 +624,7 @@ fun MapScreen(modifier: Modifier, mapView: MapView) {
 
 **Problemas:**
 
-1. **`getMapAsync` na composição.** Cada recomposição reposiciona a câmera e recarrega o estilo (pergunta 4).
+1. **`getMapAsync` na composição.** Cada recomposição reposiciona a câmera e recarrega o estilo (pergunta 4; já corrigido em `SimpleMapLibreScreen.kt`).
 2. **Ciclo de vida incompleto na saída.** `onDestroy()` pode rodar duas vezes e, se o composable sair com a `Activity` ativa, roda sem `onPause()`/`onStop()` (pergunta 3).
 3. **Erro assíncrono tratado com `try/catch`.** A falha de rede não passa por ali; o aviso não aparece (pergunta 11).
 4. **Câmera não é preservada.** A posição é um literal; girar o aparelho leva o usuário de volta ao início (perguntas 6 a 9).

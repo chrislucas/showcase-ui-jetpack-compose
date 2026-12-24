@@ -164,9 +164,9 @@ Sobre o exemplo: dentro do `collect` ele faz `scope.launch { snackBarHostState.s
 
 ---
 
-### 7. [Sênior] Como você calcula "o nome é válido" a partir de um `TextFieldState`? O que há de errado no `FormScreen`?
+### 7. [Sênior] Como você calcula "o nome é válido" a partir de um `TextFieldState`? O que havia de errado no `FormScreen`?
 
-**Resposta curta:** validação que depende só do texto é estado derivado: `derivedStateOf { … }` ou uma propriedade calculada que lê `state.text`. Não precisa de corrotina. No `FormScreen` há um bug direto: `isError = viewModel.isValidName` está invertido.
+**Resposta curta:** validação que depende só do texto é estado derivado: `derivedStateOf { … }` ou uma propriedade calculada que lê `state.text`. Não precisa de corrotina. O `FormScreen` tinha um bug direto, já corrigido: `isError = viewModel.isValidName`, invertido.
 
 **Explicação aprofundada:** `FormViewModel` coleta `snapshotFlow { nameState.text }` em `viewModelScope` e escreve em `isValidName`. Funciona, mas o valor é atualizado de forma assíncrona (por um instante, texto e validade discordam) e o teste precisa de ajuda para enxergar a mudança (pergunta 8). A versão síncrona:
 
@@ -176,9 +176,9 @@ val isValidName: Boolean by derivedStateOf {
 }
 ```
 
-Defeitos do exemplo, do mais grave ao menor:
+Defeitos do exemplo, do mais grave ao menor (o 1 já foi corrigido e tem teste em `FormScreenTest`; os demais continuam):
 
-1. `isError = viewModel.isValidName`: o campo fica em estado de erro quando o nome é **válido** e normal quando é inválido. O `supportingText` usa a condição certa (`!viewModel.isValidName`), então as duas indicações se contradizem. Deveria ser `isError = !viewModel.isValidName`.
+1. `isError = viewModel.isValidName`: o campo ficava em estado de erro quando o nome era **válido** e normal quando era inválido. O `supportingText` usava a condição certa (`!viewModel.isValidName`), então as duas indicações se contradiziam. A correção: `isError = !viewModel.isValidName`.
 2. A mensagem "Nome inválido" aparece antes de o usuário digitar qualquer coisa. O usual é validar depois da primeira interação (ao perder o foco ou ao enviar).
 3. `value.isNotBlank() && value.length >= 3` aceita dois espaços e uma letra. Use `trim()`.
 4. `@Preview` num composable cujo parâmetro padrão é `viewModel()`: o preview depende de criar um ViewModel. Separe uma versão sem ViewModel (recebe `TextFieldState`, `isValid` e callbacks) para preview e teste.
@@ -299,6 +299,8 @@ fun InputTextOnlyNumbers(content: String) {
     )
 }
 ```
+
+> Esta é a versão **antiga** do exemplo. A atual corrige os itens 1 a 4, com testes em `InputTextOnlyNumbersTest`.
 
 **Resposta curta:** o campo nunca muda na tela e pode derrubar o app. `value` é o parâmetro `content`, que ninguém atualiza; e selecionar tudo e apagar chama `"".toBigInteger()`, que lança `NumberFormatException`.
 

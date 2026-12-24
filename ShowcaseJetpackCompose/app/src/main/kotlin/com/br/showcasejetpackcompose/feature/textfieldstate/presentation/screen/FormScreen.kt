@@ -32,7 +32,7 @@ fun FormScreen(viewModel: FormViewModel = viewModel()) {
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth(),
             state = viewModel.nameState,
-            isError = viewModel.isValidName,
+            isError = !viewModel.isValidName,
             label = {
                 Text(text = "Nome")
             },
