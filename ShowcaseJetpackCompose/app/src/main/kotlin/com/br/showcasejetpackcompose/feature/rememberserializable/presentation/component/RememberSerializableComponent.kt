@@ -20,18 +20,13 @@ import androidx.compose.runtime.saveable.rememberSerializable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
-import kotlinx.serialization.Serializable
-import com.br.showcasejetpackcompose.core.ui.sample.UserProfile
-import com.br.showcasejetpackcompose.core.ui.sample.NameComponent
 import com.br.showcasejetpackcompose.core.ui.sample.AgeComponent
+import com.br.showcasejetpackcompose.core.ui.sample.NameComponent
+import com.br.showcasejetpackcompose.core.ui.sample.UserProfile
 
 /*
     https://composables.com/jetpack-compose/androidx.compose.runtime/runtime-saveable/composable-functions/rememberSerializable/api

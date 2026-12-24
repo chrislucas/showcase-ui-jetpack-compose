@@ -20,9 +20,9 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
 import com.br.showcasejetpackcompose.core.ui.ColumnSlotComponent
 import com.br.showcasejetpackcompose.feature.visualtransformation.presentation.component.BrazilianCellphoneVisualTransformation.Companion.MAX_LENGTH_CELLPHONE
-import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
 
 class BrazilianCellphoneVisualTransformation : VisualTransformation {
     companion object {

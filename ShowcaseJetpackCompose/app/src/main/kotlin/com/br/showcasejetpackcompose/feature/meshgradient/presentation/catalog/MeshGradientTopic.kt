@@ -1,8 +1,8 @@
 package com.br.showcasejetpackcompose.feature.meshgradient.presentation.catalog
 
+import com.br.showcasejetpackcompose.core.ui.ActivityLink
 import com.br.showcasejetpackcompose.core.ui.ExampleModel
 import com.br.showcasejetpackcompose.core.ui.Topic
-import com.br.showcasejetpackcompose.core.ui.ActivityLink
 import com.br.showcasejetpackcompose.feature.meshgradient.presentation.component.MeshGradientSampleComponent
 import com.br.showcasejetpackcompose.feature.meshgradient.presentation.screen.MeshGradientSampleActivity
 

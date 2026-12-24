@@ -13,11 +13,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
-import com.br.showcasejetpackcompose.core.ui.preview.UiModePreview
 import com.br.showcasejetpackcompose.R
+import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
 import com.br.showcasejetpackcompose.core.ui.BoxSlotComponent
 import com.br.showcasejetpackcompose.core.ui.preview.MultiDeviceOrientationPreviews
-import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
+import com.br.showcasejetpackcompose.core.ui.preview.UiModePreview
 
 /*
     https://share.google/aimode/Dqug5WTS11yFuqAAZ

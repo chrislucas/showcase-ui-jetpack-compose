@@ -29,11 +29,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
 import com.br.showcasejetpackcompose.core.ui.preview.DevicePreview
 import com.br.showcasejetpackcompose.core.ui.preview.UiModePreview
-import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.ModalNavigationDrawerSlot
-import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.PermanentNavigationDrawerSlot
-import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
 import kotlinx.coroutines.launch
 
 /*

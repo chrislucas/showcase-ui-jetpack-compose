@@ -6,8 +6,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.br.showcasejetpackcompose.core.ui.preview.DeviceOrientationPreview
 import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
+import com.br.showcasejetpackcompose.core.ui.preview.DeviceOrientationPreview
 
 @Composable
 fun BoxSlotComponent(

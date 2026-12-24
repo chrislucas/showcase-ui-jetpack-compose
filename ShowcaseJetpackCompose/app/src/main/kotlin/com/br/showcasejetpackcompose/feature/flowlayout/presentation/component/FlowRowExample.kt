@@ -16,8 +16,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import com.br.showcasejetpackcompose.core.ui.BoxSlotComponent
 import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
+import com.br.showcasejetpackcompose.core.ui.BoxSlotComponent
 
 /*
     https://developer.android.com/develop/ui/compose/layouts/flow

@@ -10,7 +10,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import com.br.showcasejetpackcompose.feature.maplibre.presentation.screen.SimpleMapLibreScreen
 import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
 import org.maplibre.android.maps.MapView
 

@@ -7,10 +7,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.br.showcasejetpackcompose.core.ui.preview.FontScalePreview
-import com.br.showcasejetpackcompose.core.ui.preview.LocalePreview
 import com.br.showcasejetpackcompose.R
 import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
+import com.br.showcasejetpackcompose.core.ui.preview.FontScalePreview
+import com.br.showcasejetpackcompose.core.ui.preview.LocalePreview
 
 /*
     https://medium.com/@kyle.dahlin0/jetpack-compose-multipreview-setup-e9748b3dc86c

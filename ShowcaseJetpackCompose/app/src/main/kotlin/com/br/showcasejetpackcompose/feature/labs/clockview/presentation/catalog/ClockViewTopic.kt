@@ -1,8 +1,8 @@
 package com.br.showcasejetpackcompose.feature.labs.clockview.presentation.catalog
 
+import com.br.showcasejetpackcompose.core.ui.ActivityLink
 import com.br.showcasejetpackcompose.core.ui.ExampleModel
 import com.br.showcasejetpackcompose.core.ui.Topic
-import com.br.showcasejetpackcompose.core.ui.ActivityLink
 import com.br.showcasejetpackcompose.feature.labs.clockview.presentation.component.LifeCycleAwareClockComponent
 import com.br.showcasejetpackcompose.feature.labs.clockview.presentation.component.SimpleClockComponent
 import com.br.showcasejetpackcompose.feature.labs.clockview.presentation.screen.LifecycleAwareClockComponentActivity

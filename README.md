@@ -30,111 +30,48 @@ modernas do Compose — servindo como laboratório de estudos e material de refe
 
 ## Arquitetura
 
-O projeto é um módulo único de aplicação (`app`) organizado por **feature/conceito**, com uma
-separação clara entre a casca de navegação e o catálogo de exemplos.
-
-- **Camada de entrada** — `MainActivity` habilita edge-to-edge e define o conteúdo com
-  `MainScreen`.
-- **Casca de navegação (shell)** — `MainScreen` monta o `ModalNavigationDrawer` + `Scaffold`
-  + `TopAppBar` e usa o **Navigation 3** (`NavDisplay` / `rememberNavBackStack`) para alternar
-  entre as categorias definidas em `navigation/Destination.kt` (`Components`, `FoundationLayout`,
-  `LayoutApp`, `TouchAndInput`, `Settings`).
-- **Telas de categoria** — `ui/screens/CategoryScreens.kt` agrupa exemplos em listas de
-  `ExampleModel` e os renderiza através do componente reutilizável `ExampleGallery`.
-  `SettingsScreen` controla tema (claro/escuro) e cor primária.
-- **Catálogo de exemplos** — `ui/examples/**` contém dezenas de composables independentes,
-  cada um demonstrando um conceito (botões, cards, layouts, gestos, text fields, animações,
-  snapshot state, etc.). Cada exemplo tende a ter `@Preview` próprio.
-- **Tema** — `ui/theme/**` define esquema de cores dinâmico/estático, tipografia e opções de tema.
-- **Persistência de preferências** — `data/SettingsStore.kt` usa **DataStore** para guardar
-  modo escuro e índice da cor do tema, expostos como `Flow` e coletados reativamente na UI.
-- **Infra de build** — `buildSrc` fornece um plugin Gradle customizado (`com.br.customplugin`);
-  a qualidade de código é garantida por detekt/ktlint com baseline e configuração em `config/detekt`.
-
-Fluxo de dados (preferências → UI):
+Módulo único (`app`), organizado por feature: cada **tópico** é uma pasta em `feature/`, e os tópicos são
+agrupados em **categorias** na Home. As regras são verificadas por testes com Konsist. Detalhes, e o passo a
+passo para criar um tópico ou um lab, em [`ARQUITETURA.md`](ShowcaseJetpackCompose/ARQUITETURA.md).
 
 ```
-SettingsStore (DataStore)  ──Flow──►  MainScreen (collectAsState)  ──►  ShowcaseJetpackComposeTheme
-        ▲                                        │
-        └────────── setDarkMode / setThemeColor ─┘  (via SettingsScreen)
+ShowcaseJetpackCompose/
+├── ARQUITETURA.md
+├── docs/<categoria>/            README + perguntas e respostas (sênior → staff)
+├── docs/labs/<lab>/             uma pasta por laboratório
+├── docs/geral/                  notas que não são de uma categoria
+└── app/src/
+    ├── main/kotlin/…/core/      designsystem, ui, navigation, datastore, di, common
+    ├── main/kotlin/…/feature/   <topico>/ e labs/<lab>/
+    ├── test/                    unitários, navegação, catálogo e regras de arquitetura
+    ├── androidTest/             instrumentados
+    └── screenshotTest/          screenshots de previews
 ```
 
-Fluxo de navegação:
+Navegação: **Home (categorias) → tópicos → galeria de exemplos ou Activity**.
 
-```
-Drawer item  ──►  backStack (Navigation 3)  ──►  NavDisplay/entryProvider  ──►  *Screen()  ──►  ExampleGallery(List<ExampleModel>)
-```
+## Categorias
 
-## Hierarquia de arquivos
-
-```
-showcase-ui-jetpack-compose/
-├── README.md
-└── ShowcaseJetpackCompose/                 # Raiz do projeto Gradle
-    ├── build.gradle.kts                     # Build raiz
-    ├── settings.gradle.kts
-    ├── gradle.properties
-    ├── gradle/
-    │   └── libs.versions.toml               # Catálogo de versões (dependências/plugins)
-    ├── buildSrc/                            # Lógica de build + plugin Gradle customizado
-    │   └── src/main/kotlin/GreetingPlugin.kt
-    ├── config/
-    │   └── detekt/                          # detekt.yml + baseline.xml
-    ├── docs/                                # Notas de estudo e arquitetura
-    │   ├── breadcrumbs_and_gallery_architecture.md
-    │   ├── saved_state_handle_textfieldstate_approaches.md
-    │   ├── remember_serializable_differences.md
-    │   └── mvvm_vs_mvi ...
-    └── app/
-        ├── build.gradle.kts                 # Build do módulo app (deps, detekt, screenshot test)
-        └── src/
-            ├── main/
-            │   ├── AndroidManifest.xml
-            │   ├── res/                      # Recursos (strings, cores, ícones, temas, xml)
-            │   └── java/com/br/showcasejetpackcompose/
-            │       ├── MainActivity.kt       # Ponto de entrada (edge-to-edge + setContent)
-            │       ├── navigation/
-            │       │   └── Destination.kt    # Rotas (NavKey) do Navigation 3
-            │       ├── data/
-            │       │   └── SettingsStore.kt  # Preferências via DataStore
-            │       └── ui/
-            │           ├── MainScreen.kt     # Shell: Drawer + Scaffold + NavDisplay
-            │           ├── theme/            # Cores, tipografia, temas
-            │           │   ├── ShoeCaseTheme.kt
-            │           │   ├── Theme.kt
-            │           │   ├── Type.kt
-            │           │   ├── Color.kt
-            │           │   └── ThemeConfig.kt
-            │           ├── screens/
-            │           │   ├── CategoryScreens.kt  # Telas de categoria (listas de ExampleModel)
-            │           │   └── SettingsScreen.kt   # Tema/cor
-            │           ├── components/
-            │           │   └── ExampleGallery.kt   # Galeria reutilizável de exemplos
-            │           ├── utils/            # ModifierExtension, MaterialColors
-            │           ├── multiplespreviews/ # Variações de @Preview
-            │           └── examples/         # Catálogo de exemplos (≈130 arquivos .kt)
-            │               ├── ExampleModel.kt
-            │               ├── foundation/   # Box, Column, Row, Spacer, Grid, menus
-            │               ├── layouts/      # Flow, Adaptive, Constraints, Intrinsics, custom
-            │               ├── components/   # Buttons, Cards, Chips, Dialog, Sliders,
-            │               │                 #   BottomSheets, NavigationDrawer/Rail,
-            │               │                 #   DatePicker/TimePicker, animação, imagens...
-            │               ├── input/        # Gestos, clickable, text fields (state, transformações)
-            │               ├── runtime/      # remember, rememberSerializable, lifespan de estado
-            │               ├── states/       # Snapshot system (list/map)
-            │               ├── graphics/     # Shapes (graphics-shapes)
-            │               └── google/       # Snippets de estudo oficiais
-            ├── test/                         # Testes unitários (JUnit, Robolectric)
-            ├── androidTest/                  # Testes instrumentados (Espresso, Compose UI Test, MockK)
-            └── screenshotTest/               # Testes de screenshot (Compose Preview Screenshot Testing)
-```
-
-> O catálogo em `ui/examples/` contém cerca de 130 arquivos Kotlin, cada um isolando um
-> componente ou conceito do Compose com seus respectivos `@Preview`.
+| Categoria | Documentação | Perguntas e respostas |
+|---|---|---|
+| **Foundation**: Blocos básicos de layout: Box, Column, Row, Spacer e Grid | [README](ShowcaseJetpackCompose/docs/foundation/README.md) | [Q&A](ShowcaseJetpackCompose/docs/foundation/02_perguntas_e_respostas.md) |
+| **Layouts**: Listas, fluxo, layouts adaptativos, medidas intrínsecas e layouts customizados | [README](ShowcaseJetpackCompose/docs/layouts/README.md) | [Q&A](ShowcaseJetpackCompose/docs/layouts/02_perguntas_e_respostas.md) |
+| **Components**: Componentes do Material 3 | [README](ShowcaseJetpackCompose/docs/components/README.md) | [Q&A](ShowcaseJetpackCompose/docs/components/02_perguntas_e_respostas.md) |
+| **Text**: Estilo, tamanho automático e quebra de linha | [README](ShowcaseJetpackCompose/docs/text/README.md) | [Q&A](ShowcaseJetpackCompose/docs/text/02_perguntas_e_respostas.md) |
+| **Text input**: TextFieldState, transformações de entrada e saída, campos seguros | [README](ShowcaseJetpackCompose/docs/textinput/README.md) | [Q&A](ShowcaseJetpackCompose/docs/textinput/02_perguntas_e_respostas.md) |
+| **Gestures**: Toque, clique, pressionar e resposta háptica | [README](ShowcaseJetpackCompose/docs/gestures/README.md) | [Q&A](ShowcaseJetpackCompose/docs/gestures/02_perguntas_e_respostas.md) |
+| **Modifiers**: Modifiers customizados e Indication com Modifier.Node | [README](ShowcaseJetpackCompose/docs/modifiers/README.md) | [Q&A](ShowcaseJetpackCompose/docs/modifiers/02_perguntas_e_respostas.md) |
+| **Animation**: Spring, easing, APIs de baixo nível e vetores animados | [README](ShowcaseJetpackCompose/docs/animation/README.md) | [Q&A](ShowcaseJetpackCompose/docs/animation/02_perguntas_e_respostas.md) |
+| **Graphics**: Formas, gradientes em malha e blur | [README](ShowcaseJetpackCompose/docs/graphics/README.md) | [Q&A](ShowcaseJetpackCompose/docs/graphics/02_perguntas_e_respostas.md) |
+| **Images**: Carregamento de imagens e ImageVector × painterResource | [README](ShowcaseJetpackCompose/docs/images/README.md) | [Q&A](ShowcaseJetpackCompose/docs/images/02_perguntas_e_respostas.md) |
+| **State**: remember, rememberSerializable, derivedStateOf e o sistema de snapshots | [README](ShowcaseJetpackCompose/docs/state/README.md) | [Q&A](ShowcaseJetpackCompose/docs/state/02_perguntas_e_respostas.md) |
+| **Maps**: Mapas com MapLibre | [README](ShowcaseJetpackCompose/docs/maps/README.md) | [Q&A](ShowcaseJetpackCompose/docs/maps/02_perguntas_e_respostas.md) |
+| **Previews**: Anotações de multi-preview | [README](ShowcaseJetpackCompose/docs/previews/README.md) | [Q&A](ShowcaseJetpackCompose/docs/previews/02_perguntas_e_respostas.md) |
+| **Laboratório**: Estudos livres: ideias e testes de coisas da documentação | [README](ShowcaseJetpackCompose/docs/labs/README.md) | [Q&A](ShowcaseJetpackCompose/docs/labs/02_perguntas_e_respostas.md) |
 
 ## Como executar
 
-Pré-requisitos: Android Studio recente, JDK 17 e um SDK compatível (compileSdk 37, minSdk 24).
+Pré-requisitos: Android Studio recente, JDK 17 e um SDK compatível (compileSdk 37.1, minSdk 24).
 
 ```bash
 cd ShowcaseJetpackCompose
@@ -153,13 +90,3 @@ cd ShowcaseJetpackCompose
 ./gradlew testDebugUnitTest            # unitários (JUnit/Robolectric)
 ./gradlew validateDebugScreenshotTest  # screenshot tests
 ```
-
-## Estrutura de navegação do app
-
-O menu lateral (drawer) expõe as categorias principais:
-
-- **Components** — componentes Material 3 (botões, cards, chips, …).
-- **Foundation Layout** — primitivos de layout (Box, Column, Row, Spacer, Grid).
-- **Layout App** — layouts de aplicação (listas, flow, adaptativo, intrinsic size).
-- **Touch and Input** — gestos e entrada (tap, double tap, long press, drag).
-- **Settings** — alternância de tema (claro/escuro) e cor primária, persistidos via DataStore.

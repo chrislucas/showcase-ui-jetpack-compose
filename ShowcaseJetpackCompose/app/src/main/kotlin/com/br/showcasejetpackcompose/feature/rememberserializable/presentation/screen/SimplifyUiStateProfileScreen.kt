@@ -13,25 +13,17 @@ import androidx.compose.foundation.text.input.maxLength
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.SavedStateHandle
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.compose.SavedStateHandleSaveableApi
-import androidx.lifecycle.viewmodel.compose.saveable
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
 import com.br.showcasejetpackcompose.core.ui.sample.AgeComponent
 import com.br.showcasejetpackcompose.core.ui.sample.NameComponent
-import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
-import com.br.showcasejetpackcompose.feature.rememberserializable.presentation.viewmodel.SimpleProfileViewModel
 import com.br.showcasejetpackcompose.feature.rememberserializable.presentation.viewmodel.SimpleProfileSaverViewModel
+import com.br.showcasejetpackcompose.feature.rememberserializable.presentation.viewmodel.SimpleProfileViewModel
 
 @Preview(showBackground = true, name = "SimpleProfileScreen (With SimpleProfileViewModel)")
 @Composable

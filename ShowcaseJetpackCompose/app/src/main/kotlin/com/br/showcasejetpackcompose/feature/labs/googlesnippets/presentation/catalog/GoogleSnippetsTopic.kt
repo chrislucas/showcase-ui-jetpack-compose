@@ -1,8 +1,8 @@
 package com.br.showcasejetpackcompose.feature.labs.googlesnippets.presentation.catalog
 
+import com.br.showcasejetpackcompose.core.ui.ActivityLink
 import com.br.showcasejetpackcompose.core.ui.ExampleModel
 import com.br.showcasejetpackcompose.core.ui.Topic
-import com.br.showcasejetpackcompose.core.ui.ActivityLink
 import com.br.showcasejetpackcompose.feature.labs.googlesnippets.presentation.component.DirectionalMotionBlurImageComponent
 import com.br.showcasejetpackcompose.feature.labs.googlesnippets.presentation.component.HorizontalProgressiveBlurImageComponent
 import com.br.showcasejetpackcompose.feature.labs.googlesnippets.presentation.component.RectangleImagemComponent

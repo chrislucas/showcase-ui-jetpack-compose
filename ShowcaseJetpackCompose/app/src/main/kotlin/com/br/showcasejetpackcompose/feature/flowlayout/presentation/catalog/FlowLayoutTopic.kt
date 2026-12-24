@@ -2,10 +2,10 @@ package com.br.showcasejetpackcompose.feature.flowlayout.presentation.catalog
 
 import com.br.showcasejetpackcompose.core.ui.ExampleModel
 import com.br.showcasejetpackcompose.core.ui.Topic
-import com.br.showcasejetpackcompose.feature.flowlayout.presentation.component.FlowRowSimpleUsageExamplePreview
 import com.br.showcasejetpackcompose.feature.flowlayout.presentation.component.BasicFlowRow
-import com.br.showcasejetpackcompose.feature.flowlayout.presentation.component.FlowRowArrangementSpacedByDpValue
 import com.br.showcasejetpackcompose.feature.flowlayout.presentation.component.FlowExample
+import com.br.showcasejetpackcompose.feature.flowlayout.presentation.component.FlowRowArrangementSpacedByDpValue
+import com.br.showcasejetpackcompose.feature.flowlayout.presentation.component.FlowRowSimpleUsageExamplePreview
 
 /** Registro do tópico no catálogo da Home ([com.br.showcasejetpackcompose.core.navigation.catalog]). */
 val flowLayoutTopic = Topic(

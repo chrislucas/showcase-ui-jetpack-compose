@@ -16,19 +16,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.SavedStateHandle
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.br.showcasejetpackcompose.core.ui.ExpandableFabMenu
 import com.br.showcasejetpackcompose.core.ui.FabMenuItem
+import com.br.showcasejetpackcompose.feature.maplibre.presentation.viewmodel.MapCameraViewModel
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
-import com.br.showcasejetpackcompose.feature.maplibre.presentation.viewmodel.MapCameraViewModel
 
 @Composable
 fun MapLibreWithViewModelScreen(

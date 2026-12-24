@@ -30,10 +30,10 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
 import com.br.showcasejetpackcompose.core.common.ComponentLifecycleAware
-import com.br.showcasejetpackcompose.feature.labs.clockview.presentation.viewmodel.ClockViewModel
+import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
 import com.br.showcasejetpackcompose.feature.labs.clockview.presentation.screen.TranslucidTestActivity
+import com.br.showcasejetpackcompose.feature.labs.clockview.presentation.viewmodel.ClockViewModel
 
 data class UiClock(val currentHour: String)
 

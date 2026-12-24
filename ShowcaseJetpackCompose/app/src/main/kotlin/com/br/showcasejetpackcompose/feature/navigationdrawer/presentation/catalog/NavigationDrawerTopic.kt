@@ -1,14 +1,14 @@
 package com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.catalog
 
+import com.br.showcasejetpackcompose.core.ui.ActivityLink
 import com.br.showcasejetpackcompose.core.ui.ExampleModel
 import com.br.showcasejetpackcompose.core.ui.Topic
-import com.br.showcasejetpackcompose.core.ui.ActivityLink
-import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.ModalNavigationDrawerSlotPreview
-import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.ModalDrawerSlotGroupNavNavigationDrawerPreview
-import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.ModalDrawerDemoComponentPreview
-import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.PermanentNavigationDrawerSlotPreview
 import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.DismissibleNavigationDrawerSlotPreview
 import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.ModalDrawerControlBehavior
+import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.ModalDrawerDemoComponentPreview
+import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.ModalDrawerSlotGroupNavNavigationDrawerPreview
+import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.ModalNavigationDrawerSlotPreview
+import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.PermanentNavigationDrawerSlotPreview
 import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.ResponsiveAppCompactPreview
 import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.ResponsiveAppExpandedPreview
 import com.br.showcasejetpackcompose.feature.navigationdrawer.presentation.component.ResponsiveAppPreview
@@ -84,5 +84,11 @@ val navigationDrawerTopic = Topic(
     activities = listOf(
         ActivityLink(title = "Responsive Navigation Drawer", activity = ResponsiveNavigationDrawerActivity::class),
     ),
-    notes = listOf("DynamicScreenNavigation.kt", "MediumCaseNavigationDrawer.kt", "NavDrawerWithNavHost.kt", "NavDrawerWithNavigationApi.kt", "NavigationDrawerExample.kt"),
+    notes = listOf(
+        "DynamicScreenNavigation.kt",
+        "MediumCaseNavigationDrawer.kt",
+        "NavDrawerWithNavHost.kt",
+        "NavDrawerWithNavigationApi.kt",
+        "NavigationDrawerExample.kt"
+    ),
 )

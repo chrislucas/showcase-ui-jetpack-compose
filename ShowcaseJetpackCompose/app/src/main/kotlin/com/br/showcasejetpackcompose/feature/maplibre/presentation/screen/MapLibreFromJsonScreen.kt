@@ -34,8 +34,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.br.showcasejetpackcompose.R
 import com.br.showcasejetpackcompose.core.ui.ExpandableFabMenu
 import com.br.showcasejetpackcompose.core.ui.FabMenuItem
-import com.br.showcasejetpackcompose.feature.maplibre.presentation.screen.MapCameraState
-import com.br.showcasejetpackcompose.feature.maplibre.presentation.screen.MapCameraStateSaver
 import com.br.showcasejetpackcompose.feature.maplibre.data.local.TestStyles
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
