@@ -165,7 +165,7 @@ private fun ScreenContent(
 
 @Preview(showBackground = true)
 @Composable
-private fun ScreenContentPreview() {
+internal fun ScreenContentPreview() {
     ShowcaseJetpackComposeTheme {
         ScreenContent(
             selectedIndexItem = 0,
@@ -176,7 +176,7 @@ private fun ScreenContentPreview() {
 
 @Preview(showBackground = true, widthDp = 400, heightDp = 800)
 @Composable
-private fun ResponsiveAppCompactPreview() {
+internal fun ResponsiveAppCompactPreview() {
     ShowcaseJetpackComposeTheme {
         ResponsiveApp(windowWidthSizeClass = WindowWidthSizeClass.Compact)
     }
@@ -184,7 +184,7 @@ private fun ResponsiveAppCompactPreview() {
 
 @Preview(showBackground = true, widthDp = 1000, heightDp = 800)
 @Composable
-private fun ResponsiveAppExpandedPreview() {
+internal fun ResponsiveAppExpandedPreview() {
     ShowcaseJetpackComposeTheme {
         ResponsiveApp(windowWidthSizeClass = WindowWidthSizeClass.Expanded)
     }
@@ -193,7 +193,7 @@ private fun ResponsiveAppExpandedPreview() {
 @DevicePreview
 @UiModePreview
 @Composable
-private fun ResponsiveAppPreview() {
+internal fun ResponsiveAppPreview() {
     ShowcaseJetpackComposeTheme {
         ResponsiveApp(windowWidthSizeClass = WindowWidthSizeClass.Expanded)
     }

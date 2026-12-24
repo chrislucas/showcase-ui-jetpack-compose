@@ -20,7 +20,7 @@ import com.br.showcasejetpackcompose.core.common.ComponentLifecycleAware
 
 @Preview(showBackground = true, showSystemUi = false)
 @Composable
-private fun StateConditionedComponent(state: Lifecycle.State = Lifecycle.State.STARTED) {
+internal fun StateConditionedComponent(state: Lifecycle.State = Lifecycle.State.STARTED) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val currentState by lifecycleOwner.lifecycle.currentStateAsState()
     val ctx = LocalContext.current

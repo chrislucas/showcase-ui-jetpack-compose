@@ -68,7 +68,7 @@ private fun FlowRowSimpleUsageExample() {
 
 @Preview(showBackground = true)
 @Composable
-private fun BasicFlowRow() {
+internal fun BasicFlowRow() {
     BoxSlotComponent(
         modifier = Modifier
             .fillMaxSize()
@@ -129,7 +129,7 @@ private fun BoxItemHeightFlowRowAHorizontalrrangement(
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-private fun FlowRowArrangementSpacedByDpValue() {
+internal fun FlowRowArrangementSpacedByDpValue() {
     ShowcaseJetpackComposeTheme {
         FlowRow(
             modifier = Modifier
@@ -145,7 +145,7 @@ private fun FlowRowArrangementSpacedByDpValue() {
 
 @Preview(showBackground = true)
 @Composable
-private fun FlowRowSimpleUsageExamplePreview() {
+internal fun FlowRowSimpleUsageExamplePreview() {
     ShowcaseJetpackComposeTheme {
         FlowRowSimpleUsageExample()
     }
