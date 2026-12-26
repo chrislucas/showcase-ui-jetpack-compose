@@ -53,12 +53,23 @@ Categoria nova: uma entrada em `Catalog.kt` e `docs/<categoria>/` com `README.md
 1. Crie `feature/labs/<lab>/`, com a mesma forma de um tópico, e o `presentation/catalog/<Lab>Topic.kt`.
 2. Acrescente-o à categoria `labs` em `Catalog.kt`.
 3. Copie `docs/labs/_modelo/` para `docs/labs/<lab>/` e preencha.
-4. Rode `./gradlew :app:testDebugUnitTest`: os testes abaixo dizem o que faltou.
+4. Acrescente o lab à tabela de `docs/labs/README.md`.
+5. Rode `./gradlew :app:validateArchitecture`: os testes abaixo dizem o que faltou.
+
+Passo a passo com código: [README do projeto](../README.md#como-adicionar-um-lab-sem-quebrar-o-projeto).
 
 ## 5. Regras verificadas por teste
 
 `app/src/test/kotlin/…/architecture/` usa o [Konsist](https://docs.konsist.lemonappdev.com). Cada regra também
 roda contra um contraexemplo de `app/src/test/antipatterns/` e tem de reprová-lo.
+
+```bash
+./gradlew :app:validateArchitecture
+```
+
+A task roda só os testes da tabela abaixo. Eles também fazem parte do `testDebugUnitTest`. No GitHub, o workflow
+`.github/workflows/architecture.yml` roda a task em todo pull request e em todo push na `main`.
+Relatório: `app/build/reports/tests/validateArchitecture/index.html`.
 
 | Regra | Teste |
 |---|---|
@@ -67,6 +78,7 @@ roda contra um contraexemplo de `app/src/test/antipatterns/` e tem de reprová-l
 | Feature não importa outra feature | `featuresDoNotImportOtherFeatures` |
 | `core` não importa feature (exceto `core.navigation`) | `coreDoesNotImportFeatures` |
 | `presentation → domain ← data` | `layersPointInward` |
+| `domain` é Kotlin puro: não importa `android.*`, `androidx.*` nem `com.google.android.*` | `domainIsPureKotlin` |
 | `*ViewModel` em `viewmodel/`, `*Activity` em `screen/` | `viewModelsAndActivitiesLiveInTheirFolders` |
 | Tema só em `core/designsystem` | `themeLivesOnlyInDesignSystem` |
 | Cada `catalog/` declara um tópico | `catalogFilesDeclareOneTopic` |

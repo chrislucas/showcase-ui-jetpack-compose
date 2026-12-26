@@ -105,4 +105,15 @@ object ArchitectureRules {
             .filter { ".labs" in it.pkg || it.pkg.endsWith(".lab") || ".lab." in it.pkg }
             .assertTrue(strict = true) { featurePackage.matches(it.pkg) && it.pkg.startsWith("$FEATURE.labs.") }
     }
+
+    private val androidPrefixes = listOf("android.", "androidx.", "com.google.android.")
+
+    /** 10. `domain` é Kotlin puro: não importa Android, AndroidX (Compose incluso) nem Google Play Services. */
+    fun domainIsPureKotlin(scope: KoScope) {
+        // Percorre todas as features, e não só `domain`: com strict, uma lista vazia reprovaria a regra.
+        scope.featureFiles().assertTrue(strict = true) { file ->
+            val layer = file.pkg.removePrefix("$FEATURE.${file.featureId}.").substringBefore('.')
+            layer != "domain" || androidPrefixes.all { file.importsOf(it).isEmpty() }
+        }
+    }
 }
