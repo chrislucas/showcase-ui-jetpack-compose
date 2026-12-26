@@ -50,6 +50,109 @@ ShowcaseJetpackCompose/
 
 Navegação: **Home (categorias) → tópicos → galeria de exemplos ou Activity**.
 
+### Regra: `domain` é Kotlin puro
+
+A pasta `domain/` guarda as regras do estudo: modelos, cálculos, casos de uso e interfaces de repositório. Nenhum
+arquivo dela pode importar `android.*`, `androidx.*` (o que inclui o Compose) ou `com.google.android.*`.
+
+- **Por quê:** a lógica pode ser testada com JUnit simples, sem Robolectric nem emulador, e não muda quando a UI muda.
+- **O que fazer no lugar:** use tipos do Kotlin em `domain` e converta em `presentation` ou `data`.
+
+```kotlin
+// Errado: feature/labs/meulab/domain/model/Particle.kt
+import androidx.compose.ui.graphics.Color
+data class Particle(val color: Color)
+
+// Certo: o domain guarda o valor, e presentation converte com Color(particle.argb)
+data class Particle(val argb: Long)
+```
+
+`domain/` é opcional: a maioria dos labs só tem `presentation/`. A regra é o teste `domainIsPureKotlin`, em
+`ArchitectureRules.kt`. Ela lê os `import`; uma classe usada pelo nome completo no meio do código não é detectada.
+
+## Como adicionar um lab sem quebrar o projeto
+
+O exemplo cria o lab `meulab`. O nome da pasta usa só letras minúsculas e números, sem `_` nem `-`.
+Os caminhos partem de `ShowcaseJetpackCompose/`, e o código fica em
+`app/src/main/kotlin/com/br/showcasejetpackcompose/`.
+
+**1. Crie o exemplo** em `feature/labs/meulab/presentation/component/MeuLabSample.kt`:
+
+```kotlin
+package com.br.showcasejetpackcompose.feature.labs.meulab.presentation.component
+
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+
+@Composable
+fun MeuLabSample() {
+    Text("Meu lab")
+}
+```
+
+**2. Crie o registro** em `feature/labs/meulab/presentation/catalog/MeuLabTopic.kt`. O `id` é o nome da pasta:
+
+```kotlin
+package com.br.showcasejetpackcompose.feature.labs.meulab.presentation.catalog
+
+import com.br.showcasejetpackcompose.core.ui.ExampleModel
+import com.br.showcasejetpackcompose.core.ui.Topic
+import com.br.showcasejetpackcompose.feature.labs.meulab.presentation.component.MeuLabSample
+
+val meuLabTopic = Topic(
+    id = "meulab",
+    title = "Meu lab",
+    examples = listOf(
+        ExampleModel(
+            title = "Meu Lab Sample",
+            description = "MeuLabSample.kt",
+            content = { MeuLabSample() },
+        ),
+    ),
+)
+```
+
+**3. Ligue o lab à Home:** em `core/navigation/Catalog.kt`, importe `meuLabTopic` e acrescente-o à categoria `labs`.
+
+**4. Documente:** copie `docs/labs/_modelo/` para `docs/labs/meulab/`, preencha o `README.md` e acrescente o lab à
+tabela de `docs/labs/README.md`.
+
+**5. Valide:**
+
+```bash
+./gradlew :app:validateArchitecture
+```
+
+Cuidados conforme o que o lab tiver:
+
+| Se o lab tiver… | Faça assim |
+|---|---|
+| Activity | Coloque em `presentation/screen/`, declare no `AndroidManifest.xml` e liste em `activities` do `Topic` |
+| ViewModel | Coloque em `presentation/viewmodel/` |
+| Lógica sem UI | Coloque em `domain/{model,repository,engine,usecase}`, só com Kotlin puro |
+| Código de outro lab ou tópico | Não importe: mova o que é compartilhado para `core/` |
+| Cores ou tema | Use `core/designsystem`; não crie `Theme.kt`, `Color.kt` nem `Type.kt` |
+| Só anotações, sem exemplo que rode | Liste os arquivos em `notes` do `Topic` |
+| Testes próprios | Coloque em `app/src/test/kotlin/…/feature/labs/meulab/` e rode `./gradlew :app:testDebugUnitTest` |
+
+## Validação da arquitetura
+
+`./gradlew :app:validateArchitecture` verifica o projeto inteiro, inclusive o lab novo. Não precisa de emulador.
+
+| Teste | O que garante |
+|---|---|
+| `ArchitectureTest` | As 10 regras do Konsist: camadas, pacotes, dependências, `domain` puro, tema e lugar dos labs |
+| `CatalogTest` | Todo tópico, lab e Activity do manifesto aparece na Home |
+| `CatalogSmokeTest` | Todo exemplo do catálogo compõe sem lançar exceção |
+| `DocsTest` | Toda categoria e todo lab têm documentação |
+
+Se falhar, o terminal mostra a regra e o arquivo. O relatório completo fica em
+`app/build/reports/tests/validateArchitecture/index.html`. Corrija o lab em vez de afrouxar a regra. Se a regra
+precisar mudar, altere `ArchitectureRules.kt`, o contraexemplo em `app/src/test/antipatterns/` e o `ARQUITETURA.md`.
+
+No GitHub, o workflow [`architecture.yml`](.github/workflows/architecture.yml) roda a mesma task em todo pull request
+e em todo push na `main`. A task não substitui `testDebugUnitTest`, que roda todos os testes unitários.
+
 ## Categorias
 
 | Categoria | Documentação | Perguntas e respostas |
@@ -87,6 +190,7 @@ cd ShowcaseJetpackCompose
 ./gradlew ktlintCheck
 
 # Testes
+./gradlew :app:validateArchitecture    # regras de arquitetura, catálogo e documentação
 ./gradlew testDebugUnitTest            # unitários (JUnit/Robolectric)
 ./gradlew validateDebugScreenshotTest  # screenshot tests
 ```

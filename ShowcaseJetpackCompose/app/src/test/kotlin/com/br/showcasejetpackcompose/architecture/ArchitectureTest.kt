@@ -62,4 +62,8 @@ class ArchitectureTest {
     @Test fun labsLiveUnderFeatureLabs() = ArchitectureRules.labsLiveUnderFeatureLabs(production)
     @Test fun labsLiveUnderFeatureLabs_catchesAntipattern() =
         assertCatches("LabOutsideFeatureLabs.kt", ArchitectureRules::labsLiveUnderFeatureLabs)
+
+    @Test fun domainIsPureKotlin() = ArchitectureRules.domainIsPureKotlin(production)
+    @Test fun domainIsPureKotlin_catchesAntipattern() =
+        assertCatches("DomainImportsCompose.kt", ArchitectureRules::domainIsPureKotlin)
 }

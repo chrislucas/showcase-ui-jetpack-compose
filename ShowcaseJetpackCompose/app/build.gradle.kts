@@ -241,6 +241,38 @@ tasks.register<DetektCreateBaselineTask>("detektProjectBaseline") {
     exclude("**/build/**")
 }
 
+/*
+    As regras de ARQUITETURA.md, seção 5: ./gradlew :app:validateArchitecture
+    Reaproveita as classes e o classpath do testDebugUnitTest, mas roda só os testes de arquitetura,
+    catálogo e documentação.
+ */
+tasks.register<Test>("validateArchitecture") {
+    group = "verification"
+    description = "Valida que tópicos e labs seguem as regras de ARQUITETURA.md."
+
+    val unitTest = tasks.named<Test>("testDebugUnitTest").get()
+    testClassesDirs = unitTest.testClassesDirs
+    classpath = unitTest.classpath
+    javaLauncher.set(unitTest.javaLauncher)
+
+    filter {
+        includeTestsMatching("*.architecture.*")
+        includeTestsMatching("*.core.navigation.CatalogTest")
+        includeTestsMatching("*.core.navigation.CatalogSmokeTest")
+    }
+
+    // Os testes leem estes arquivos do disco. Sem declará-los, o Gradle pode dar a task como UP-TO-DATE
+    // depois de uma mudança que não altera o bytecode (um import sem uso, um README apagado).
+    inputs.files("src/main/kotlin", "src/main/AndroidManifest.xml", "src/test/antipatterns", "$rootDir/docs")
+        .withPropertyName("architectureSources")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+
+    testLogging {
+        events("failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
+}
+
 tasks.build {
 
 }
