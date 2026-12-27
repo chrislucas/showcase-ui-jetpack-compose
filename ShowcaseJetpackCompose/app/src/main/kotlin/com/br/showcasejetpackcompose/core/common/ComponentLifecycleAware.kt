@@ -6,15 +6,16 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 
-/*
-    - qual a ordem do Lifecycle.State.STARTED
+/**
+ * @see Lifecycle.State
+    - Qual a ordem do Lifecycle. State.STARTED
         1. INITIALIZED (Estado inicial)
         2. CREATED
         3. STARTED
         4. RESUMED
         5. DESTROYED (Estado final)
 
-    Como criar um componente composable lifecycle aware a partir de um dado  Lifecycle.State ?
+    Como criar um componente composable lifecycle aware a partir de um dado Lifecycle. State?
  */
 
 @Composable

@@ -39,6 +39,7 @@ import com.br.showcasejetpackcompose.feature.intrinsics.presentation.catalog.int
 import com.br.showcasejetpackcompose.feature.keyboardoptions.presentation.catalog.keyboardOptionsTopic
 import com.br.showcasejetpackcompose.feature.labs.clockview.presentation.catalog.clockViewTopic
 import com.br.showcasejetpackcompose.feature.labs.composetestcheatsheet.presentation.catalog.composeTestCheatsheetTopic
+import com.br.showcasejetpackcompose.feature.labs.coroutines.stateflow.lifecyclelab.presentation.catalog.stateFlowLifecycleTopic
 import com.br.showcasejetpackcompose.feature.labs.googlesnippets.presentation.catalog.googleSnippetsTopic
 import com.br.showcasejetpackcompose.feature.labs.liquidbackdrops.presentation.catalog.liquidBackdropsTopic
 import com.br.showcasejetpackcompose.feature.labs.neonindication.presentation.catalog.neonIndicationTopic
@@ -251,6 +252,7 @@ val catalog: List<Category> = listOf(
             liquidBackdropsTopic,
             neonIndicationTopic,
             sonarIndicationTopic,
+            stateFlowLifecycleTopic
         ),
     ),
 )
