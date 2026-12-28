@@ -83,10 +83,11 @@ package com.br.showcasejetpackcompose.feature.labs.meulab.presentation.component
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 
 @Composable
-fun MeuLabSample() {
-    Text("Meu lab")
+fun MeuLabSample(modifier: Modifier = Modifier) {
+    Text("Meu lab", modifier = modifier)
 }
 ```
 
@@ -134,6 +135,95 @@ Cuidados conforme o que o lab tiver:
 | Cores ou tema | Use `core/designsystem`; não crie `Theme.kt`, `Color.kt` nem `Type.kt` |
 | Só anotações, sem exemplo que rode | Liste os arquivos em `notes` do `Topic` |
 | Testes próprios | Coloque em `app/src/test/kotlin/…/feature/labs/meulab/` e rode `./gradlew :app:testDebugUnitTest` |
+
+### Lab que abre uma Activity
+
+Use uma Activity quando o estudo precisa de uma tela fora da navegação da Home: ciclo de vida real (rotação,
+background, "Não manter atividades"), tema ou janela próprios (translúcida, por exemplo) ou `setContent` isolado.
+Ao tocar no item, a navegação empilha um `ActivityDestination`, que dispara o `Intent` e sai da pilha. Assim, o
+"voltar" da Activity cai de novo no tópico.
+
+Siga os passos 1 a 5 acima e acrescente estes três.
+
+**A. Crie a Activity** em `feature/labs/meulab/presentation/screen/MeuLabActivity.kt`. O nome termina em `Activity`,
+e o tema vem de `core/designsystem`:
+
+```kotlin
+package com.br.showcasejetpackcompose.feature.labs.meulab.presentation.screen
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.ui.Modifier
+import com.br.showcasejetpackcompose.core.designsystem.ShowcaseJetpackComposeTheme
+import com.br.showcasejetpackcompose.feature.labs.meulab.presentation.component.MeuLabSample
+
+class MeuLabActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            ShowcaseJetpackComposeTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    MeuLabSample(modifier = Modifier.padding(innerPadding))
+                }
+            }
+        }
+    }
+}
+```
+
+**B. Declare a Activity** em `app/src/main/AndroidManifest.xml`, dentro de `<application>`:
+
+```xml
+<activity
+    android:name=".feature.labs.meulab.presentation.screen.MeuLabActivity"
+    android:exported="false"
+    android:theme="@style/Theme.ShowcaseJetpackCompose"
+    android:windowSoftInputMode="adjustResize" />
+```
+
+- `android:name` deve ser o **primeiro atributo** e usar o nome **relativo** (começando por `.`). O `CatalogTest` lê
+  o manifesto com uma regex que só reconhece esse formato. Com o nome completo ou outro atributo antes, a Activity
+  não é encontrada no manifesto e o teste falha.
+- `exported="false"` basta: o app abre a Activity pelo nome da classe, com um `Intent` explícito. Só use `true`, com
+  `<intent-filter>`, se ela precisar ser aberta de fora do app (por `adb shell am start`, por exemplo).
+
+**C. Liste a Activity** em `activities` do `Topic`:
+
+```kotlin
+import com.br.showcasejetpackcompose.core.ui.ActivityLink
+import com.br.showcasejetpackcompose.feature.labs.meulab.presentation.screen.MeuLabActivity
+
+val meuLabTopic = Topic(
+    id = "meulab",
+    title = "Meu lab",
+    examples = listOf(/* opcional: o lab pode ter só Activities */),
+    activities = listOf(
+        ActivityLink(title = "Meu lab em Activity", activity = MeuLabActivity::class),
+    ),
+)
+```
+
+Na documentação do passo 4, preencha a tabela "Activity (aberta por `ActivityDestination`)" do
+`docs/labs/meulab/README.md`, que já vem no modelo.
+
+O que quebra, e quem avisa:
+
+| Erro | Sintoma | Quem pega |
+|---|---|---|
+| Activity no manifesto e fora de `activities` do `Topic` | Ela existe, mas não aparece na Home | `CatalogTest.everyActivityOfTheManifestIsReachableFromATopic` |
+| Activity em `activities` e fora do manifesto | `ActivityNotFoundException` ao tocar no item | O mesmo teste, que compara as duas listas |
+| `android:name` com o nome completo ou fora da primeira posição | O teste não reconhece a declaração | O mesmo teste |
+| Activity fora de `presentation/screen/` | — | `ArchitectureTest` (`viewModelsAndActivitiesLiveInTheirFolders`) |
+| Tema próprio do lab (`Theme.kt`, `Color.kt`) | — | `ArchitectureTest` |
+
+Rode `./gradlew :app:validateArchitecture` antes de abrir o pull request. A task não abre a Activity: confira no
+emulador se ela abre e se o "voltar" leva de novo ao tópico.
 
 ## Validação da arquitetura
 
