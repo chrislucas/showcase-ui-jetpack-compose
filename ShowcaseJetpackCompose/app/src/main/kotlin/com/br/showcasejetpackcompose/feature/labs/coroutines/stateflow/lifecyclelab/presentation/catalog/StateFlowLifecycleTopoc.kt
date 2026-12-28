@@ -5,4 +5,5 @@ import com.br.showcasejetpackcompose.core.ui.Topic
 val stateFlowLifecycleTopic = Topic(
     id = "stateflow-lifecycle",
     title = "StateFlow Lifecycle",
+    activities = listOf()
 )
