@@ -13,6 +13,7 @@ Estudos livres: ideias e testes de coisas da documentação.
 | [Clock view](#clock-view) | `feature/labs/clockview/` | 2 | 3 | 0 |
 | [Compose test cheatsheet](#compose-test-cheatsheet) | `feature/labs/composetestcheatsheet/` | 0 | 0 | 2 |
 | [Google snippets](#google-snippets) | `feature/labs/googlesnippets/` | 9 | 4 | 2 |
+| [Lifecycle aware](#lifecycle-aware) | `feature/labs/lifecycleaware/` | 5 | 1 | 0 |
 | [Liquid backdrops](#liquid-backdrops) | `feature/labs/liquidbackdrops/` | 0 | 0 | 1 |
 | [Neon indication](#neon-indication) | `feature/labs/neonindication/` | 1 | 0 | 0 |
 | [Sonar indication](#sonar-indication) | `feature/labs/sonarindication/` | 2 | 0 | 0 |
@@ -64,6 +65,22 @@ Pasta: [`feature/labs/googlesnippets/`](../../app/src/main/kotlin/com/br/showcas
 | `UniformBlurActivity` | [`UniformBlurActivity.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/googlesnippets/presentation/screen/UniformBlurActivity.kt) |
 
 Só anotações (sem exemplo executável ainda): [`PolygonShapesAndMorphing.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/googlesnippets/presentation/component/PolygonShapesAndMorphing.kt), [`ProgressiveBlur.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/googlesnippets/presentation/component/ProgressiveBlur.kt).
+
+### Lifecycle aware
+
+Pasta: [`feature/labs/lifecycleaware/`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/lifecycleaware/) · Guia: [`lifecycleaware/GUIA.md`](lifecycleaware/GUIA.md)
+
+| Exemplo na galeria | Composable | Arquivo |
+|---|---|---|
+| Lifecycle State Order | `LifecycleStateOrderSample` | [`LifecycleStateOrderSample.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/lifecycleaware/presentation/component/LifecycleStateOrderSample.kt) |
+| Lifecycle Events | `LifecycleEventsSample` | [`LifecycleEventsSample.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/lifecycleaware/presentation/component/LifecycleEventsSample.kt) |
+| Component Lifecycle Aware | `ComponentLifecycleAwareSample` | [`ComponentLifecycleAwareSample.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/lifecycleaware/presentation/component/ComponentLifecycleAwareSample.kt) |
+| Original Vs Improved | `OriginalVsImprovedSample` | [`OriginalVsImprovedSample.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/lifecycleaware/presentation/component/OriginalVsImprovedSample.kt) |
+| Collect Effect | `CollectEffectSample` | [`CollectEffectSample.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/lifecycleaware/presentation/component/CollectEffectSample.kt) |
+
+| Activity (aberta por `ActivityDestination`) | Arquivo |
+|---|---|
+| `LocationMapActivity` | [`LocationMapActivity.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/lifecycleaware/presentation/screen/LocationMapActivity.kt) |
 
 ### Liquid backdrops
 
