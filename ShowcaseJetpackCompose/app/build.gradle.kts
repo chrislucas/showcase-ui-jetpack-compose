@@ -41,6 +41,11 @@ android {
             "PROTOMAPS_KEY",
             "\"${localProperties.getProperty("protomaps.key", "")}\"",
         )
+
+        // O SDK do Google Maps lê a chave do manifesto; o BuildConfig só diz à tela se ela existe.
+        val googleMapsKey = localProperties.getProperty("google.maps.key", "")
+        manifestPlaceholders["googleMapsKey"] = googleMapsKey
+        buildConfigField("boolean", "HAS_GOOGLE_MAPS_KEY", "${googleMapsKey.isNotBlank()}")
     }
 
     buildTypes {
@@ -136,6 +141,7 @@ dependencies {
     implementation(libs.moshi.kotlin)
     implementation(libs.okhttp)
     implementation(libs.play.services.location)
+    implementation(libs.play.services.maps)
     implementation(libs.retrofit)
     testImplementation(libs.androidx.core)
     testImplementation(libs.androidx.junit)

@@ -17,6 +17,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.ShowcaseJetpackCompose">
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${googleMapsKey}" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -186,6 +190,11 @@
             android:name=".feature.labs.googlesnippets.presentation.screen.ProgressiveBlurImageComponentActivity"
             android:exported="false"
             android:label="@string/title_activity_progressive_blur_image_component"
+            android:theme="@style/Theme.ShowcaseJetpackCompose"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".feature.labs.lifecycleaware.presentation.screen.LocationMapActivity"
+            android:exported="false"
             android:theme="@style/Theme.ShowcaseJetpackCompose"
             android:windowSoftInputMode="adjustResize" />
     </application>

@@ -36,6 +36,10 @@
 | 26 | Como uma animação dentro de um nó redesenha sem recompor? | Sênior | sonarindication / Sonar Button |
 | 27 | `collect` × `collectLatest` nas interações: por que um sonar encurta e o outro não? | Staff | sonarindication / os dois exemplos |
 | 28 | Code review: indicação de brilho | Staff | sonarindication + neonindication |
+| 29 | Qual é a ordem de `Lifecycle.State`, e para que serve cada um? | Sênior | lifecycleaware / Lifecycle State Order |
+| 30 | GPS numa tela: quem liga, quem desliga e em que estado? | Sênior | lifecycleaware / Location Map |
+| 31 | `CollectEffect` com `Channel` ainda pode perder um efeito? | Staff | lifecycleaware / Collect Effect |
+| 32 | O mapa sai da tela com a Activity ativa: quem o destrói? | Staff | lifecycleaware / Location Map |
 
 ---
 
@@ -689,6 +693,72 @@ fun GlowButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier
 O cálculo de `maxRadius` é o mesmo de `MultiColorScreenSonarNode` sem o fator 1,2: ele mede o componente, não a tela (o comentário daquele arquivo promete "tela inteira", o que o código não faz).
 
 🛠️ Exemplo: `SonarNode` em [`SonarIndication.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/sonarindication/presentation/component/SonarIndication.kt), `MultiColorScreenSonarNode` em [`MultiColorSonarIndication.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/sonarindication/presentation/component/MultiColorSonarIndication.kt) e `CircleNode` em [`NeonBorderIndication.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/neonindication/presentation/component/NeonBorderIndication.kt). No app: Home → Laboratório → Sonar indication.
+
+---
+
+## Lifecycle aware
+
+### 29. [Sênior] Qual é a ordem de `Lifecycle.State`, e para que serve cada um?
+
+**Resposta curta:** na comparação, `DESTROYED < INITIALIZED < CREATED < STARTED < RESUMED`. No tempo, `DESTROYED` é o último; na ordem do enum, é o menor, e é isso que faz `isAtLeast` responder certo depois da destruição.
+
+**Explicação aprofundada:** cada estado combina com um tipo de trabalho. `INITIALIZED`: registrar contratos de resultado. `CREATED`: manter o que é caro de criar. `STARTED`: atualizar o que está visível. `RESUMED`: o que só vale em primeiro plano. `DESTROYED`: liberar. Não existe "STOPPED": `ON_STOP` leva a `CREATED`.
+
+**Follow-ups prováveis:**
+- *Posso passar qualquer um a `repeatOnLifecycle`?* → `INITIALIZED` lança `IllegalArgumentException`; com `DESTROYED`, o bloco nunca roda.
+- *O que um observador recebe ao ser registrado com a tela em `RESUMED`?* → `ON_CREATE`, `ON_START` e `ON_RESUME`, em sequência, até alcançar o estado atual.
+
+**O que diferencia uma resposta staff:** separar estado de evento e escolher o estado pela consequência de continuar trabalhando, e não por hábito.
+
+🛠️ Exemplo: [`LifecycleStateOrderSample.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/lifecycleaware/presentation/component/LifecycleStateOrderSample.kt). No app: Home → Laboratório → Lifecycle aware → Lifecycle State Order.
+
+---
+
+### 30. [Sênior] Uma tela mostra a posição do usuário. Quem liga e quem desliga o GPS, e em que estado?
+
+**Resposta curta:** o repositório expõe um `callbackFlow` que liga ao ser coletado e desliga no `awaitClose`. A tela coleta a partir de `STARTED`. O repositório não conhece `Lifecycle`, e a tela não conhece `LocationManager`.
+
+**Explicação aprofundada:** coletar em `viewModelScope` manteria o GPS ligado em segundo plano, porque o `ViewModel` sobrevive ao `onStop`. No lab, `trackLocation()` é uma função suspensa chamada dentro de `ComponentLifecycleAware`: cancelar o bloco cancela a coleta e remove o registro. ✅ Em `CREATED`, o registro some de `dumpsys location`.
+
+**Follow-ups prováveis:**
+- *E `stateIn(WhileSubscribed(5000))`?* → também serve, e evita religar na rotação; o custo são até 5 s de GPS com a tela escondida.
+- *E se precisar continuar em segundo plano?* → foreground service do tipo `location`, e não um componente de UI.
+
+**O que diferencia uma resposta staff:** provar que desligou, com teste (contagem de registros) e com `dumpsys`, em vez de confiar na leitura do código.
+
+🛠️ Exemplo: [`LocationManagerRepository.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/lifecycleaware/data/sensor/LocationManagerRepository.kt) e [`LocationMapScreen.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/lifecycleaware/presentation/screen/LocationMapScreen.kt). No app: Home → Laboratório → Lifecycle aware → Location Map.
+
+---
+
+### 31. [Staff] O `CollectEffect` usa `Channel` e `repeatOnLifecycle`. Ele ainda pode perder um efeito?
+
+**Resposta curta:** pode. Entre o `Channel` entregar o item e a corrotina retomar, um `ON_STOP` cancela a coleta, e o item já saiu do canal.
+
+**Explicação aprofundada:** `repeatOnLifecycle` observa o ciclo de vida em `Main.immediate`, mas lança o bloco no contexto de quem chamou. Num `LaunchedEffect`, é o dispatcher do Compose, que agenda a retomada. ✅ Enviar e parar na mesma passagem pela main thread perde o efeito na versão original. Coletar em `Dispatchers.Main.immediate` trata o envio na hora, desde que ele também venha da main thread.
+
+**Follow-ups prováveis:**
+- *Então `Main.immediate` resolve?* → reduz a janela. O que não pode se perder deve ser estado, marcado como consumido.
+- *`SharedFlow` com `replay = 1`?* → troca perda por repetição: o efeito volta a cada novo coletor, inclusive na rotação.
+
+**O que diferencia uma resposta staff:** transformar a suspeita num teste que falha antes da correção e deixar escrito o que continua sem garantia.
+
+🛠️ Exemplo: [`ImprovedLifecycleEffects.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/lifecycleaware/presentation/component/ImprovedLifecycleEffects.kt) e [`CollectEffectSample.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/lifecycleaware/presentation/component/CollectEffectSample.kt). No app: Home → Laboratório → Lifecycle aware → Collect Effect.
+
+---
+
+### 32. [Staff] Um `MapView` fica dentro de um `if` e sai da tela com a Activity em `RESUMED`. Quem o destrói?
+
+**Resposta curta:** ninguém, se você só repassar os eventos do `Lifecycle`: a Activity não mudou de estado. O `onDispose` precisa levar o mapa de `RESUMED` a `DESTROYED` passando por todos os degraus.
+
+**Explicação aprofundada:** `LifecycleForwarder` guarda o último estado repassado, e `release()` usa `Lifecycle.Event.downFrom(state)` até acabar: `ON_PAUSE`, `ON_STOP`, `ON_DESTROY`. Se a Activity já destruiu o mapa, não há degrau a descer e nada se repete. ✅ Os dois casos têm teste em `LifecycleForwarderTest`. Como o repasse é uma lambda, a mesma classe serve ao MapLibre e ao Google Maps.
+
+**Follow-ups prováveis:**
+- *Por que não chamar só `onDestroy()`?* → o que `onStart()` ligou continua ligado (ver [`docs/maps`](../maps/02_perguntas_e_respostas.md), pergunta 3).
+- *Precisa disso com `maps-compose`?* → não; a biblioteca cuida do ciclo de vida. Para um SDK que só oferece `View`, sim.
+
+**O que diferencia uma resposta staff:** isolar a máquina de estados do SDK nativo, para testá-la na JVM, onde o mapa não roda.
+
+🛠️ Exemplo: [`LifecycleForwarder.kt`](../../app/src/main/kotlin/com/br/showcasejetpackcompose/feature/labs/lifecycleaware/presentation/component/LifecycleForwarder.kt). No app: Home → Laboratório → Lifecycle aware → Location Map → Remover mapa.
 
 ---
 

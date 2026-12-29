@@ -40,6 +40,7 @@ import com.br.showcasejetpackcompose.feature.keyboardoptions.presentation.catalo
 import com.br.showcasejetpackcompose.feature.labs.clockview.presentation.catalog.clockViewTopic
 import com.br.showcasejetpackcompose.feature.labs.composetestcheatsheet.presentation.catalog.composeTestCheatsheetTopic
 import com.br.showcasejetpackcompose.feature.labs.googlesnippets.presentation.catalog.googleSnippetsTopic
+import com.br.showcasejetpackcompose.feature.labs.lifecycleaware.presentation.catalog.lifecycleAwareTopic
 import com.br.showcasejetpackcompose.feature.labs.liquidbackdrops.presentation.catalog.liquidBackdropsTopic
 import com.br.showcasejetpackcompose.feature.labs.neonindication.presentation.catalog.neonIndicationTopic
 import com.br.showcasejetpackcompose.feature.labs.sonarindication.presentation.catalog.sonarIndicationTopic
@@ -248,6 +249,7 @@ val catalog: List<Category> = listOf(
             clockViewTopic,
             composeTestCheatsheetTopic,
             googleSnippetsTopic,
+            lifecycleAwareTopic,
             liquidBackdropsTopic,
             neonIndicationTopic,
             sonarIndicationTopic,
